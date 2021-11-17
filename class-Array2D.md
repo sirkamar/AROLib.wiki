@@ -64,7 +64,7 @@ executes the native array deallocation process.
 `virtual void writeObject(io::RObjectOutputStream s)`<br/>
 writes the Array2D’s properties to the specified ObjectOutputStream.
 
-_@throws_ IOException: error occurred while writing to the stream.
+_@throws_ IOException: error occurred while writing to the stream.<br/>
 _@overrides_ interface io::StreamType&lt;Array2D&lt;T&gt;&gt;
 
 <br/>
@@ -72,5 +72,5 @@ _@overrides_ interface io::StreamType&lt;Array2D&lt;T&gt;&gt;
 `virtual void readObject(io::RObjectInputStream s)`<br/>
 reads the Array2D’s properties from the specified ObjectInputStream.
 
-_@throws_ IOException: error occurred while reading from stream.
+_@throws_ IOException: error occurred while reading from stream.<br/>
 _@overrides_ interface io::StreamType&lt;Array2D&lt;T&gt;&gt;
