@@ -16,6 +16,17 @@ Returns a hash code value for the object. In general:
 
 <br/>
 
+`virtual RObject clone()`<br/>
+Creates and returns a copy of this object. The precise meaning of "copy" may depend on the class of the object. To perform a clone operation, a class must implement the Cloneable interface, or an exception will be thrown. The returned object should typically be obtained by calling _ParentClass::clone()_, where "ParentClass" is the name the current class' base class. <u>Note:</u> class Object itself does not implement the Cloneable interface.
+
+By convention, the object returned by this function should be independent of this object (which is being cloned). As such, it may be necessary to modify one or more data members of the object returned by _ParentClass::clone()_ before returning it. This may involve copying any mutable objects that comprise the internal "deep structure" of the object being cloned and replacing the references to these objects with references to the copies. If a class contains only built-in type data members and/or references to immutable objects, then it is likely that no data members in the object returned by _ParentClass::clone()_ will need to be modified.
+
+The _clone_ member function for class Object creates a new instance of the class of this object and initializes all its data members with exactly the value of the corresponding data members of this object, as if by assignment. The value of the data members themselves are not cloned. As such, this function is said to perform a "shallow copy" of this object, not a "deep copy" operation.
+
+_@throws_ UnsupportedException: the class of the object does not implement the Cloneable interface.
+
+<br/>
+
 `virtual RString toString()`<br/>
 Returns a string representation of the object. In general, the _toString_ function returns a string that “textually represents” the object. The string should be a concise but informative representation that is easy for a person to understand. It is recommended that most derived classes override this function.
 
