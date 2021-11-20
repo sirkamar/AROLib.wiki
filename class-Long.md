@@ -1,5 +1,5 @@
-class Long final<br/>
-aro::Object **&lt;-** aro::Number **&lt;-** aro::Long<br/>
+**class Long final**<br/>
+_aro::Object_ **&lt;-** _aro::Number_ **&lt;-** _aro::Long_<br/>
 Implemented Interfaces: aro::Cloneable&lt;aro::Long&gt;, aro::Comparable&lt;aro::Long&gt;, aro::io::Streamable&lt;aro::Long&gt;
 
 The class Long is an object wrapper class for the native 64-bit long integer type. The class enables the programmer to use the long integer data where an object data type is required by wrapping the long integer value in a Long object.
@@ -60,36 +60,58 @@ returns the represented numeric value as a float. This may involve rounding.
 _@overrides_ class Number
 
 <br/>
-virtual double doubleValue()
+
+`virtual double doubleValue()`<br/>
 returns the represented numeric value as a double. This may involve rounding.
+
 _@overrides_ class Number
 
-virtual bool equals(RObject obj)
+<br/>
+
+`virtual bool equals(RObject obj)`<br/>
 returns true if and only if type_of&lt;Long&gt;(obj) returns true and the long integer values of both are equal.
+
 _@overrides_ class Object
 
-virtual int compareTo(RLong num)
+<br/>
+
+`virtual int compareTo(RLong num)`<br/>
 compares this Long object with the specified Long object for order. The function returns -1, 0, or 1 if this object is less than, equal to, or greater than the specified Long object.
+
 _@overrides_ interface Comparable&lt;Long&gt;
 
-static RLong valueOf(long val)
+<br/>
+
+`static RLong valueOf(long val)`<br/>
 returns a Long object containing the given long integer value
 
-static long parse(RString str)
+<br/>
+
+`static long parse(RString str)`<br/>
 returns the long integer value represented by the String str.
+
 _@throws_ ArgumentException: string parameter is incorrectly formatted.
 
-static RLong valueOf(RString str)
+<br/>
+
+`static RLong valueOf(RString str)`<br/>
 returns a Long object containing the long value represented by the given String.
+
 _@throws_ ArgumentException: string parameter is incorrectly formatted.
 
-Protected member functions:
-virtual void readObject(io::RObjectInputStream s)
+<br/>
+
+**Protected member functions:**<br/>
+`virtual void readObject(io::RObjectInputStream s)`<br/>
 reads the Long object’s properties from the specified ObjectInputStream.
-_@throws_ IOException: error occurred while reading from stream.
+
+_@throws_ IOException: error occurred while reading from stream.<br/>
 _@overrides_ interface io::Streamable&lt;Long&gt;
 
-virtual void writeObject(io::RObjectOutputStream s)
+<br/>
+
+`virtual void writeObject(io::RObjectOutputStream s)`<br/>
 writes the Long object’s properties to the specified ObjectOutputStream.
-_@throws_ IOException: error occurred while writing to the stream.
+
+_@throws_ IOException: error occurred while writing to the stream.<br/>
 _@overrides_ interface io::Streamable&lt;Long&gt;
