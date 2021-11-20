@@ -25,57 +25,95 @@ Returns the smallest of two integers x and y
 
 <br/>
 
-`static float sine(float x)`<br/>
+`static double sine(double x)`<br/>
 Returns the trigonometric sine of a number
 
 <br/>
-static float sqRt(float x)
+
+`static double sqrt(double x)`<br/>
 Returns the square root of a number
 
-static float round(float x)
+<br/>
+
+`static double round(double x)`<br/>
 Rounds a number to its nearest whole number
 
-static int factorial(int x)
+<br/>
+
+`static int factorial(int x)`<br/>
 Returns the factorial of a given integer
 
-static float random()
-Returns a random float in the range 0.0 to 0.9
+<br/>
 
-static float natLog(float x)
+`static double random()`<br/>
+Returns a random double in the range 0.0 to 0.9
+
+<br/>
+
+`static double natLog(double x)`<br/>
 Returns the natural log of a number
 
-static float toCeil(float x)
+<br/>
+
+`static double toCeil(double x)`<br/>
 Returns the next highest whole number
 
-static float cosine(float x)
+<br/>
+
+`static double cosine(double x)`<br/>
 Returns the trigonometric cosine of x
 
-static float tangent(float x)
+<br/>
+
+`static double tangent(double x)`<br/>
 Returns the trigonometric tangent of x
 
-static float toFloor(float x)
+<br/>
+
+`static float toFloor(float x)`<br/>
 Returns the next lowest whole number
 
-static float absolute(float x)
+<br/>
+
+`static float absolute(float x)`<br/>
 Returns the absolute value of x, i.e. |x|
 
-static float exponent(float x)
+<br/>
+
+`static double exponent(double x)`<br/>
 Returns the value of e to the power of x
 
-static float logBase10(float x)
+<br/>
+
+`static double log10(double x)`<br/>
 Returns the log base 10 of a number
 
-static float maximum(float x, float y)
-Returns the largest of two floats
+<br/>
 
-static float minimum(float x, float y)
-Returns the smallest of two floats
+`static double maximum(double x, double y)`<br/>
+Returns the largest of two doubles
 
-static float toDegrees(float x)
+<br/>
+
+`static double minimum(double x, double y)`<br/>
+Returns the smallest of two doubles
+
+<br/>
+
+`static double toDegrees(double x)`<br/>
 Converts a radian value to degrees
 
-static float toRadians(float x)
+<br/>
+
+`static double toRadians(double x)`<br/>
 Converts a value in degrees to radians
 
-static float power(float x, float y)
+<br/>
+
+`static double power(double x, double y)`<br/>
 Returns the value of x to the power of y
+
+<br/>
+
+`static double round(double x, int precision)`<br/>
+Rounds a number to the specified decimal precision
