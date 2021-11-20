@@ -6,12 +6,12 @@ The class Short is an object wrapper class for the native 16-bit short type. The
 
 **Public data members:**<br/>
 `static const short MAX_VALUE`<br/>
-the largest value that a short can be set (i.e. 215-1)
+the largest value that a short can be set (i.e. 2<sup>15</sup>-1)
 
 <br/>
 
 `static const short MIN_VALUE`<br/>
-the smallest value that a short can be set (i.e. -215)
+the smallest value that a short can be set (i.e. -2<sup>15</sup>)
 
 <br/>
 
@@ -76,7 +76,7 @@ _@overrides_ class Number
 <br/>
 
 `virtual bool equals(RObject obj)`<br/>
-returns true if and only if type_of<Short>(obj) returns true and the numeric values of both are equal
+returns true if and only if type_of&lt;Short&gt;(obj) returns true and the numeric values of both are equal
 
 _@overrides_ class Object
 
