@@ -1,6 +1,6 @@
 **class Short final**<br/>
-_aro::Object_ **&lt;-** _aro::Number_ **&lt;-** _aro::Short_
-Implements Interfaces: aro::Cloneable<aro::Short>, aro::Comparable<aro::Short>, aro::io::Streamable<aro::Short>
+_aro::Object_ **&lt;-** _aro::Number_ **&lt;-** _aro::Short_<br/>
+Implements Interfaces: aro::Cloneable&lt;aro::Short&gt;, aro::Comparable&lt;aro::Short&gt;, aro::io::Streamable&lt;aro::Short&gt;
 
 The class Short is an object wrapper class for the native 16-bit short type. The class enables the programmer to use short data where an object data type is required by wrapping the short value in a Short object.
 
@@ -8,39 +8,58 @@ The class Short is an object wrapper class for the native 16-bit short type. The
 `static const short MAX_VALUE`<br/>
 the largest value that a short can be set (i.e. 215-1)
 
+<br/>
+
 `static const short MIN_VALUE`<br/>
 the smallest value that a short can be set (i.e. -215)
+
+<br/>
 
 **Public member functions:**<br/>
 `Short(short val)`<br/>
 creates a Short object with the given short value
 
+<br/>
+
 `Short(RString str)`<br/>
 creates a Short object with the short value represented by the string argument.
 
+<br/>
+
 `virtual int intValue()`<br/>
 returns the represented numeric value as an integer.
-@overrides class Number
+
+_@overrides_ class Number
+
+<br/>
 
 `virtual int hashCode()`<br/>
 returns the hash code for this Short object
 
 _@overrides_ class Object
 
+<br/>
+
 `virtual RString toString()`<br/>
 returns the string representation of the stored value.
 
 _@overrides_ class Object
+
+<br/>
 
 `virtual short shortValue()`<br/>
 returns the represented numeric value as a short.
 
 _@overrides_ class Number
 
+<br/>
+
 `virtual long longValue()`<br/>
 returns the represented numeric value as a long.
 
 _@overrides_ class Number
+
+<br/>
 
 `virtual float floatValue()`<br/>
 returns the represented numeric value as a float.
@@ -48,6 +67,7 @@ returns the represented numeric value as a float.
 _@overrides_ class Number
 
 <br/>
+
 `virtual double doubleValue()`<br/>
 returns the represented numeric value as a double.
 
@@ -70,7 +90,9 @@ _@overrides_ interface Comparable<Short>
 <br/>
 
 `static RShort valueOf(RString str)`<br/>
-returns a Short object containing the short value represented by the given string. @throws ArgumentException: string parameter is incorrectly formatted.
+returns a Short object containing the short value represented by the given string.
+
+_@throws_ ArgumentException: string parameter is incorrectly formatted.
 
 <br/>
 
