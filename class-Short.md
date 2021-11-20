@@ -85,7 +85,7 @@ _@overrides_ class Object
 `virtual int compareTo(RShort num)`<br/>
 compares this Short object with the given Short object for order. The function returns -1, 0, or 1 if this object is less than, equal to, or greater than, respectively, the value of given Short object.
 
-_@overrides_ interface Comparable<Short>
+_@overrides_ interface Comparable&lt;Short&gt;
 
 <br/>
 
@@ -113,7 +113,7 @@ _@throws_ ArgumentException: string parameter is incorrectly formatted.
 reads the Short object’s properties from the specified ObjectInputStream.
 
 _@throws_ IOException: error occurred while reading from stream.<br/>
-_@overrides_ interface io::Streamable<Short>
+_@overrides_ interface io::Streamable&lt;Short&gt;
 
 <br/>
 
@@ -121,5 +121,5 @@ _@overrides_ interface io::Streamable<Short>
 writes the Short object’s properties to the specified ObjectOutputStream.
 
 _@throws_ IOException: error occurred while writing to the stream.<br/>
-_@overrides_ interface io::Streamable<Short>
+_@overrides_ interface io::Streamable&lt;Short&gt;
 
