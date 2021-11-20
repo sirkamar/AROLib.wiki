@@ -113,7 +113,7 @@ _@throws_ ArgumentException: string parameter is incorrectly formatted.
 reads the Short object’s properties from the specified ObjectInputStream.
 
 _@throws_ IOException: error occurred while reading from stream.<br/>
-_@overrides_ interface io::StreamType<Short>
+_@overrides_ interface io::Streamable<Short>
 
 <br/>
 
@@ -121,5 +121,5 @@ _@overrides_ interface io::StreamType<Short>
 writes the Short object’s properties to the specified ObjectOutputStream.
 
 _@throws_ IOException: error occurred while writing to the stream.<br/>
-_@overrides_ interface io::StreamType<Short>
+_@overrides_ interface io::Streamable<Short>
 
