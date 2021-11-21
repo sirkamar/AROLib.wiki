@@ -24,7 +24,7 @@
 - [Data and Object Streaming](introduction#data-and-object-streaming)
 </details>
 
-## 2. [The ARO Core (aro namespace)](the-aro-core)
+## 2. [The ARO Core (aro)](the-aro-core)
 <details>
 <summary>Click to Expand</summary>
 
@@ -62,7 +62,7 @@
 - [UnsupportedException](class-unsupportedexception)
 </details>
 
-## 3. Input/Output (aro::io namespace)
+## 3. Input/Output (aro::io)
 <details>
 <summary>Click to Expand</summary>
 
@@ -98,7 +98,7 @@
 - OutputStreamWriter
 </details>
 
-## 4. Utilities (aro::util namespace)
+## 4. Utilities (aro::util)
 <details>
 <summary>Click to Expand</summary>
 
@@ -128,7 +128,7 @@
 - Event
 </details>
 
-## 5. Abstract Windowing System (aro::aws namespace)
+## 5. Abstract Windowing System (aro::aws)
 <details>
 <summary>Click to Expand</summary>
 
@@ -155,7 +155,7 @@
 - ZoneLayout
 </details>
 
-## 6. AWS Event (aro::aws::event namespace)
+## 6. AWS Event (aro::aws::event)
 <details>
 <summary>Click to Expand</summary>
 
