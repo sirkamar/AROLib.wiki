@@ -3,16 +3,16 @@ The ARO Core (i.e. namespace aro) contains classes, interfaces and utilities tha
 ### Interface Summary
 Name | Description
 --- | ---
-[Comparable<T>](interface-comparable) |	This interface imposes a total ordering on the objects of each class that implements it.
+[Comparable&lt;T&gt;](interface-comparable) |	This interface imposes a total ordering on the objects of each class that implements it.
 [Interface](interface-interface) | The interface Interface is the root of the interface hierarchy.
-[Iterable<T>](interface-iterable) | Implementing this interface allows an object to be the target of the “range-based for” iteration or the aro::for_each utility.
+[Iterable&lt;T&gt;](interface-iterable) | Implementing this interface allows an object to be the target of the “range-based for” iteration or the aro::for_each utility.
 [Runnable](interface-runnable) | The Runnable interface should be implemented by any class whose instances are intended to be executed by a thread.
 
 ### Class Summary
 Name | Description
 --- | ---
-[Array<T>](class-array) | The template class Array represents a single dimension array.
-[Array2D<T>](class-array2d) | The template class Array2D represents a 2-dimensional array.
+[Array&lt;T&gt;](class-array) | The template class Array represents a single dimension array.
+[Array2D&lt;T&gt;](class-array2d) | The template class Array2D represents a 2-dimensional array.
 [Bool](class-bool) | The Bool class wraps a value of the built-in type bool in an object.
 [Char](class-char) | The Char class wraps a value of the built-in type char in an object.
 [Double](class-double) | The Double class wraps a value of the built-in type double in an object.
