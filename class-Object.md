@@ -11,7 +11,7 @@ creates a new instance of class Object.
 
 `virtual int hashCode()`<br/>
 Returns a hash code value for the object. In general:
--	Whenever _hashCode_ is invoked on the same object more than once during an execution of an application, it must consistently return the same integer, provided no information used in equals comparisons on the object is modified.
+-	Whenever _hashCode_ is invoked on the same object more than once during an execution of an application, it must consistently return the same integer, provided no information used in the _equals_ function comparison on the object is modified.
 -	If two objects are equal according to the _equals_ function, then calling the _hashCode_ function on each of the two objects must produce the same value.
 
 <br/>
@@ -37,7 +37,7 @@ Causes current thread to relinquish its lock on the object and wait for another 
 
 Upon being notified, the thread must then reacquire the lock on the object before it can continue execution. Only one thread may hold a lock on an object at any time.
 
-_@throws_ StateException: the current thread does not have a lock on the object
+_@throws_ ThreadException: the current thread does not have a lock on the object
 
 <br/>
 
@@ -46,7 +46,7 @@ notifies a single thread that is waiting that it may actively try to acquire a l
 
 The notified thread will not be able to proceed until the current thread relinquishes the lock on this object. Only one thread may hold a lock on an object at any time.
 
-_@throws_ StateException: the current thread does not have a lock on the object
+_@throws_ ThreadException: the current thread does not have a lock on the object
 
 <br/>
 
@@ -55,7 +55,7 @@ notifies all threads waiting that they may actively try to acquire a lock on the
 
 The notified threads will not be able to proceed until the current thread relinquishes the lock on this object. Only one thread may hold a lock on an object at any time.
 
-_@throws_ StateException: the current thread does not have a lock on the object
+_@throws_ ThreadException: the current thread does not have a lock on the object
 
 <br/>
 
