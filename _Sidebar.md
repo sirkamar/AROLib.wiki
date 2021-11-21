@@ -21,7 +21,7 @@
 - [The Weak Reference](introduction#the-weak-reference)
 - [The Main Function](introduction#the-main-function)
 - [Exception Handling](introduction#exception-handling)
-- [Data and Object Serialization](introduction#data-and-object-serialization)
+- [Data and Object Streaming](introduction#data-and-object-streaming)
 </details>
 
 ## 2. [The ARO Core (aro namespace)](the-aro-core)
