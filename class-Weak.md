@@ -15,4 +15,4 @@ Returns a string representation of the weak reference.
 <br/>
 
 `Ref<T> get()`<br/>
-Return a reference to the object it hasn't been deleted, otherwise returns nullref.
+Returns a reference to the object, if it hasn't been deleted, otherwise returns nullref.
