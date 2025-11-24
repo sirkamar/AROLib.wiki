@@ -1,28 +1,27 @@
-**class Number** [abstract]<br/>
+# class Number [abstract]
+
 _aro::Object_ **&lt;-** _aro::Number_
 
-The class Number is the abstract base class of the numeric wrapper classes such as Double, Float, Int, Long and Short. Derived classes must provide functions to convert the represented numeric value to the built-in types: double, float, int, long and short.
+The class Number is the abstract base class of the numeric wrapper classes such as Double, Float, Int, Long and Short. Derived classes must provide functions to convert the represented numeric value to the primitive types vdouble, vfloat, vint, vlong and vshort.
 
-**Public member functions:**<br/>
-`virtual short shortValue()`<br/>
+## Public member functions
+
+### `virtual vshort shortValue()`
+
 returns the number’s value as a short. This may involve rounding or truncation.
 
-<br/>
+### `virtual vint intValue() = 0`
 
-`virtual int intValue() = 0`<br/>
-returns the number’s value as an int. This may involve rounding or truncation. 
+returns the number’s value as an int. This may involve rounding or truncation.
 
-<br/>
+### `virtual vlong longValue() = 0`
 
-`virtual long longValue() = 0`<br/>
 returns the number’s value as a long. This may involve rounding or truncation.
 
-<br/>
+### `virtual vfloat floatValue() = 0`
 
-`virtual float floatValue() = 0`<br/>
 returns the number’s value as a float. This may involve rounding.
 
-<br/>
+### `virtual vdouble doubleValue() = 0`
 
-`virtual double doubleValue() = 0`<br/>
 returns the number’s value as a double. This may involve rounding.

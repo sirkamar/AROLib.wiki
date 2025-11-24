@@ -1,119 +1,101 @@
-**class Math final**<br/>
-_aro::Object_ **&lt;** _aro::Math_
+# class Math final
 
-The class Math contains data members and member functions for performing basic numeric operations such as the elementary exponential, logarithm, square root, and trigonometric functions. It cannot be instantiated.
+_aro::Object_ **&lt;-** _aro::Math_
 
-**Public data members:**<br/>
-`static const double E`<br/>
+The class Math contains public static data members and member functions for performing basic numeric operations such as the elementary exponential, logarithm, square root, and trigonometric functions. It cannot be instantiated.
+
+## Public data members
+
+### `static const vdouble E`
+
 The double value that is closer than any other to e, the base of the natural logarithms.
 
-<br/>
+### `static const vdouble PI`
 
-`static const double PI`<br/>
 The double value that is closer than any other to pi, the ratio of the circumference of a circle to its diameter.
 
-<br/>
+## Public member functions
 
-**Public member functions:**<br/>
-`static int maximum(int x, int y)`<br/>
+### `static vint maximum(vint x, vint y)`
+
 Returns the largest of two integers x and y
 
-<br/>
+### `static vint minimum(vint m, vint y)`
 
-`static int minimum(int m, int y)`<br/>
 Returns the smallest of two integers x and y
 
-<br/>
+### `static vdouble sine(vdouble x)`
 
-`static double sine(double x)`<br/>
 Returns the trigonometric sine of a number
 
-<br/>
+### `static vdouble sqrt(vdouble x)`
 
-`static double sqrt(double x)`<br/>
 Returns the square root of a number
 
-<br/>
+### `static vdouble round(vdouble x)`
 
-`static double round(double x)`<br/>
 Rounds a number to its nearest whole number
 
-<br/>
+### `static vint factorial(vint x)`
 
-`static int factorial(int x)`<br/>
 Returns the factorial of a given integer
 
-<br/>
+### `static vdouble random()`
 
-`static double random()`<br/>
 Returns a random double in the range 0.0 to 0.9
 
-<br/>
+### `static vdouble natLog(vdouble x)`
 
-`static double natLog(double x)`<br/>
 Returns the natural log of a number
 
-<br/>
+### `static vdouble toCeil(vdouble x)`
 
-`static double toCeil(double x)`<br/>
 Returns the next highest whole number
 
-<br/>
+### `static vdouble cosine(vdouble x)`
 
-`static double cosine(double x)`<br/>
 Returns the trigonometric cosine of x
 
-<br/>
+### `static vdouble tangent(vdouble x)`
 
-`static double tangent(double x)`<br/>
 Returns the trigonometric tangent of x
 
-<br/>
+### `static vfloat toFloor(vfloat x)`
 
-`static float toFloor(float x)`<br/>
 Returns the next lowest whole number
 
-<br/>
+### `static vfloat absolute(vfloat x)`
 
-`static float absolute(float x)`<br/>
 Returns the absolute value of x, i.e. |x|
 
-<br/>
+### `static vdouble exponent(vdouble x)`
 
-`static double exponent(double x)`<br/>
 Returns the value of e to the power of x
 
-<br/>
+### `static vdouble log10(vdouble x)`
 
-`static double log10(double x)`<br/>
 Returns the log base 10 of a number
 
-<br/>
+### `static vdouble maximum(vdouble x, vdouble y)`
 
-`static double maximum(double x, double y)`<br/>
 Returns the largest of two doubles
 
-<br/>
+### `static vdouble minimum(vdouble x, vdouble y)`
 
-`static double minimum(double x, double y)`<br/>
 Returns the smallest of two doubles
 
-<br/>
+### `static vdouble toDegrees(vdouble x)`
 
-`static double toDegrees(double x)`<br/>
 Converts a radian value to degrees
 
-<br/>
+### `static vdouble toRadians(vdouble x)`
 
-`static double toRadians(double x)`<br/>
 Converts a value in degrees to radians
 
-<br/>
+### `static vdouble power(vdouble x, vdouble y)`
 
-`static double power(double x, double y)`<br/>
 Returns the value of x to the power of y
 
-<br/>
+### `static vdouble round(vdouble x, vint precision)`
 
-`static double round(double x, int precision)`<br/>
 Rounds a number to the specified decimal precision

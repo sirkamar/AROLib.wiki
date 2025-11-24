@@ -1,13 +1,15 @@
-**class ArgumentException**<br/>
+# class ArgumentException
+
 _aro::Object_ **&lt;-** _aro::Exception_ **&lt;-** _aro::ArgumentException_
 
 An ArgumentException is thrown to indicate that a function was passed an invalid or unacceptable argument (i.e. parameter).
 
-**Public member functions:**<br/>
-`ArgumentException()`<br/>
+## Public member functions
+
+### `ArgumentException()`
+
 creates a new ArgumentException with a default message
 
-<br/>
+### `ArgumentException(RString msg)`
 
-`ArgumentException(RString msg)`<br/>
 creates a new ArgumentException with a specified message

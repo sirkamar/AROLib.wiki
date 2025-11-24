@@ -1,116 +1,106 @@
-**class Long final**<br/>
-_aro::Object_ **&lt;-** _aro::Number_ **&lt;-** _aro::Long_<br/>
-Implemented Interfaces: aro::Cloneable&lt;aro::Long&gt;, aro::Comparable&lt;aro::Long&gt;, aro::io::Streamable&lt;aro::Long&gt;
+# class Long final
 
-The class Long is an object wrapper class for the native 64-bit long integer type. The class enables the programmer to use the long integer data where an object data type is required by wrapping the long integer value in a Long object.
+_aro::Object_ **&lt;-** _aro::Number_ **&lt;-** _aro::Long_
 
-**Public data members:**<br/>
-`static const long MAX_VALUE`<br/>
+**Implemented Interfaces:** aro::Cloneable&lt;aro::Long&gt;, aro::Comparable&lt;aro::Long&gt;, aro::io::Streamable&lt;aro::Long&gt;
+
+The class Long is an object wrapper class for the primitive vlong type. The class enables the programmer to use the long integer data where an object data type is required by wrapping the vlong value in a Long object.
+
+## Public data members
+
+### `static const vlong MAX_VALUE`
+
 the largest value that a long integer can be set (i.e. 2<sup>63</sup>-1)
 
-<br/>
+### `static const vlong MIN_VALUE`
 
-`static const long MIN_VALUE`<br/>
 the smallest value that a long integer can be set (i.e. -2<sup>63</sup>)
 
-<br/>
+## Public member functions
 
-**Public member functions:**<br/>
-`Long(long val)`<br/>
+### `Long(vlong val)`
+
 creates a Long object with the given value
 
-<br/>
+### `Long(RString val)`
 
-`Long(RString val)`<br/>
 creates a Long object with the value represented by the string argument.
 
-<br/>
+### `virtual vint hashCode()`
 
-`virtual int hashCode()`<br/>
 returns the hash code for this Long
 
 _@overrides_ class Object
 
-<br/>
+### `virtual RString toString()`
 
-`virtual RString toString()`<br/>
 returns the string representation of the stored numeric value.
 
 _@overrides_ class Object
 
-<br/>
+### `virtual vint intValue()`
 
-`virtual int intValue()`<br/>
 returns the represented numeric value as an integer. This may involve rounding or truncation.
 
 _@overrides_ class Number
 
-<br/>
+### `virtual vlong longValue()`
 
-`virtual long longValue()`<br/>
 returns the represented numeric value as a long integer. This may involve rounding or truncation.
 
 _@overrides_ class Number
 
-<br/>
+### `virtual vfloat floatValue()`
 
-`virtual float floatValue()`<br/>
 returns the represented numeric value as a float. This may involve rounding.
 
 _@overrides_ class Number
 
-<br/>
+### `virtual vdouble doubleValue()`
 
-`virtual double doubleValue()`<br/>
 returns the represented numeric value as a double. This may involve rounding.
 
 _@overrides_ class Number
 
-<br/>
+### `virtual vbool equals(RObject obj)`
 
-`virtual bool equals(RObject obj)`<br/>
 returns true if and only if type_of&lt;Long&gt;(obj) returns true and the long integer values of both are equal.
 
 _@overrides_ class Object
 
-<br/>
+### `virtual vint compareTo(RLong num)`
 
-`virtual int compareTo(RLong num)`<br/>
 compares this Long object with the specified Long object for order. The function returns -1, 0, or 1 if this object is less than, equal to, or greater than the specified Long object.
 
 _@overrides_ interface Comparable&lt;Long&gt;
 
-<br/>
+### `static RLong valueOf(vlong val)`
 
-`static RLong valueOf(long val)`<br/>
 returns a Long object containing the given long integer value
 
-<br/>
+### `static vlong parse(RString str)`
 
-`static long parse(RString str)`<br/>
 returns the long integer value represented by the String str.
 
 _@throws_ ArgumentException: string parameter is incorrectly formatted.
 
-<br/>
+### `static RLong valueOf(RString str)`
 
-`static RLong valueOf(RString str)`<br/>
 returns a Long object containing the long value represented by the given String.
 
 _@throws_ ArgumentException: string parameter is incorrectly formatted.
 
-<br/>
+## Protected member functions
 
-**Protected member functions:**<br/>
-`virtual void readObject(io::RObjectInputStream s)`<br/>
+### `virtual void readObject(io::RObjectInputStream s)`
+
 reads the Long object’s properties from the specified ObjectInputStream.
 
 _@throws_ IOException: error occurred while reading from stream.<br/>
 _@overrides_ interface io::Streamable&lt;Long&gt;
 
-<br/>
+### `virtual void writeObject(io::RObjectOutputStream s)`
 
-`virtual void writeObject(io::RObjectOutputStream s)`<br/>
 writes the Long object’s properties to the specified ObjectOutputStream.
 
 _@throws_ IOException: error occurred while writing to the stream.<br/>

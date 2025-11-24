@@ -1,142 +1,126 @@
-**class Char final**<br/>
-_aro::Object_ &lt;- _aro::Char_<br/>
-Implements Interfaces: aro::Cloneable&lt;aro::Char&gt;, aro::Comparable&lt;aro::Char&gt;, aro::io::Streamable&lt;aro::Char&gt;
+# class Char final
 
-The class Char is an object wrapper class for the native 16-bit char type. The class enables the programmer to use character data where an object data type is required by wrapping the character value in a Char object.
+_aro::Object_ **&lt;-** _aro::Char_
 
-**Public data members:**<br/>
-`static const char MAX_VALUE`<br/>
-the largest value that a char can be set (i.e. 0x00)
+**Implements Interfaces:** aro::Cloneable&lt;aro::Char&gt;, aro::Comparable&lt;aro::Char&gt;, aro::io::Streamable&lt;aro::Char&gt;
 
-<br/>
+The class Char is an object wrapper class for the primitive vchar type. The class enables the programmer to use character data where an object data type is required by wrapping the character value in a Char object.
 
-`static const char MIN_VALUE`<br/>
-the smallest value that a char can be set (i.e. 0x7F)
+## Public data members
 
-**Public member functions:**<br/>
-`Char(char val)`<br/>
+### `static const vchar MAX_VALUE`
+
+the largest value that a vchar can be set (i.e. 0x7F)
+
+### `static const vchar MIN_VALUE`
+
+the smallest value that a vchar can be set (i.e. 0x00)
+
+## Public member functions
+
+### `Char(vchar val)`
+
 creates a Char object representing the given character value
 
-<br/>
+### `virtual vint hashCode()`
 
-`virtual int hashCode()`<br/>
 returns the hash code for this Char object
-	
+
 _@overrides_ class Object
 
-<br/>
+### `virtual vchar charValue()`
 
-`virtual char charValue()`<br/>
 returns the Char object’s character value
 
-<br/>
+### `virtual RString toString()`
 
-`virtual RString toString()`<br/>
 returns the String representation of the character value, i.e. a 1-character string
 
 _@overrides_ class Object
 
-<br/>
+### `virtual vbool equals(RObject obj)`
 
-`virtual bool equals(RObject obj)`<br/>
 returns true if and only if type_of&lt;Char&gt;(obj) returns true and the character values of both are equal.
 
 _@overrides_ class Object
 
-<br/>
+### `virtual vint compareTo(RChar  c)`
 
-`virtual int compareTo(RChar  c)`<br/>
 returns the lexicographical difference between the char value of this Char object and another.
 
 _@overrides_ interface Comparable&lt;Char&gt;
 
-<br/>
+### `static vint compare(vchar x, vchar y)`
 
-`static int compare(char x, char y)`<br/>
 returns the value 0 if x == y; a value less than 0 if x &lt; y; and a value greater than 0 if x &gt; y.
 
-<br/>
+### `static RChar valueOf(vchar val)`
 
-`static RChar valueOf(char val)`<br/>
 returns a Char object containing the given character value
 
-<br/>
+### `static RChar valueOf(RString str)`
 
-`static RChar valueOf(RString str)`<br/>
 returns a Char object containing the character value represented by the String str.
 
-<br/>
+### `static vbool isLetterOrDigit(vchar val)`
 
-`static bool isLetterOrDigit(char val)`<br/>
 returns true if specified character is an alphanumeric character.
 
-<br/>
+### `static vbool isHexDigit(vchar val)`
 
-`static bool isHexDigit(char val)`<br/>
 returns true if specified character is a hexadecimal digit.
 
-<br/>
+### `static vbool isLetter(vchar val)`
 
-`static bool isLetter(char val)`<br/>
 returns true if specified character is an alphabetic character.
 
-<br/>
+### `static vbool isDigit(vchar val)`
 
-`static bool isDigit(char val)`<br/>
 returns true if specified character is a numeric character.
 
-<br/>
+### `static vbool isPunctuation(vchar val)`
 
-`static bool isPunctuation(char val)`<br/>
 returns true if the specified character is a punctuation character.
 
-<br/>
+### `static vbool isWhiteSpace(vchar val)`
 
-`static bool isWhiteSpace(char val)`<br/>
 returns true if the specified character is a white space character.
 
-<br/>
+### `static vbool isPrinting(vchar val)`
 
-`static bool isPrinting(char val)`<br/>
 returns true if the specified character is a printing character.
 
-<br/>
+### `static vbool isControl(vchar val)`
 
-`static bool isControl(char val)`<br/>
 returns true if the specified character is a control character.
 
-<br/>
+### `static vbool isLowerCase(vchar val)`
 
-`static bool isLowerCase(char val)`<br/>
 returns true if the specified character is a lowercase character.
 
-<br/>
+### `static vbool isUpperCase(vchar val)`
 
-`static bool isUpperCase(char val)`<br/>
 returns true if the specified character is an uppercase character.
 
-<br/>
+### `static vchar toLowerCase(vchar val)`
 
-`static char toLowerCase(char val)`<br/>
 converts to and returns the lowercase form of the specified character.
 
-<br/>
+### `static vchar toUpperCase(vchar val)`
 
-`static char toUpperCase(char val)`<br/>
 converts to and returns the uppercase form of the specified character.
 
-<br/>
+## Protected member functions
 
-**Protected member functions:**<br/>
-`virtual void readObject(io::RObjectInputStream s)`<br/>
+### `virtual void readObject(io::RObjectInputStream s)`
+
 reads the Char object’s properties from the specified ObjectInputStream.
 
 _@throws_ IOException: error occurred while reading from stream.<br/>
 _@overrides_ interface io::Streamable&lt;Char&gt;
 
-<br/>
+### `virtual void writeObject(io::RObjectOutputStream s)`
 
-`virtual void writeObject(io::RObjectOutputStream s)`<br/>
 writes the Char object’s properties to the specified ObjectOutputStream.
 
 _@throws_ IOException: error occurred while writing to the stream.<br/>
