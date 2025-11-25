@@ -539,21 +539,21 @@ will result in an `IOException` being thrown indicating that the object is not a
 15. 
 16.       //setters and getters
 17. 
-18.       RString toString()
+18.       virtual RString toString()
 19.       {
 20.          return "ID#:" + String::valueOf(idNo) +
 21.                 ", Name:" + name + ", Balance:" + String::valueOf(balance);
 22.       }
 23. 
 24.    protected:
-25.       void writeObject(io::RObjectOutputStream os)
+25.       virtual void writeObject(io::RObjectOutputStream os)
 26.       {
 27.          os->writeInt(idNo);
 28.          os->writeObject(name);
 29.          os->writeFloat(balance);
 30.       }
 31. 
-32.       void readObject(io::RObjectInputStream is)
+32.       virtual void readObject(io::RObjectInputStream is)
 33.       {
 34.          idNo = is->readInt();
 35.          name = type_cast<String>(is->readObject());
@@ -625,10 +625,10 @@ either the first line of code in both or the last line of code in both. Mixing t
 data from a stream is a logic error and will most likely lead to data corruption and/or undefined behaviour.
 
 ```cpp
-1. #include "StreamObject.h"
-2. 
-3. class StreamDerived : public StreamObject, public io::Streamable<StreamDerived>
-4. {
+1.  #include "StreamObject.h"
+2.  
+3.  class StreamDerived : public StreamObject, public io::Streamable<StreamDerived>
+4.  {
 5.    public:
 6.       StreamDerived(vint id=0, RString str="", vfloat bal=0.0f, RString type, vlong version)
 7.          :StreamObject(id, str, bal)
@@ -639,21 +639,21 @@ data from a stream is a logic error and will most likely lead to data corruption
 12.       
 13.      // setters and getters
 14.       
-15.      RString toString()
+15.      virtual RString toString()
 16.      {
 17.         return StreamObject::toString() + ", System Type: " + systemType
 18.            + ", Installed Version: " + String::valueOf(installedVersion);
 19.      }
 20.    
 21.   protected:
-22.      void writeObject(io::RObjectOutputStream os)
+22.      virtual void writeObject(io::RObjectOutputStream os)
 23.      {
 24.         StreamObject::writeObject(os); // call to base class
 25.         os->writeObject(systemType);
 26.         os->writeLong(installedVersion);
 27.      }
 28. 
-29.      void readObject(io::RObjectInputStream is)
+29.      virtual void readObject(io::RObjectInputStream is)
 30.      {
 31.         StreamObject::readObject(is); // call to base class
 32.         systemType = type_cast<String>(is->readObject());
@@ -663,7 +663,7 @@ data from a stream is a logic error and will most likely lead to data corruption
 36.   private:
 37.      RString systemType;
 38.      vlong installedVersion;
-39. }
+39. };
 40. 
 ```
 
@@ -679,18 +679,73 @@ when the current thread exits the scope in which the `sync_lock` operator was ap
 2.
 3.  using namespace aro;
 4.
-5.  void updateObject(RObject obj)
-6.  {
-7.     sync_lock(obj) // lock obj for exclusive access
-8.     {
-9.        // perform update operations on obj here
-10.    } // obj is automatically unlocked here
-11. }
-12.
-13. main_function = appStart;
-14.
-15. 
+5.  class SyncCounter;
+6.  typedef Ref<SyncCounter> RSyncCounter;
+7.
+8.  class SyncCounter : public Object
+9.  {
+10.    public:
+11.       virtual void increment()
+12       {
+13.         sync_lock(thisref)
+14.         {
+15.            count++;
+16.         }
+17.      }
+18.
+19.      virtual vint getCount()
+20.      {
+21.         sync_lock(thisref)
+22.         {
+23.            return count;
+24.         }
+25.      }
+26.
+27.   private:
+28.      vint count = 0;
+29. };
+30.
+31. class Runner : public Thread
+32. {
+33.    public:
+34.       Runner(RSyncCounter count) : counter(count) {}
+35.       
+36.       virtual void run()
+37.       {
+38.          for(vint i = 0; i < 1000; i++)
+39.          {
+40.             counter->increment();
+41.
+42.             Thread::sleep(((vint)(Math::random()*20))+5);
+43.          }
+44.       }
+45.
+46.    private:
+47.         RSyncCounter counter;
+48. };
+49. 
+50. void app_main(RArray<String> args)
+51. {
+52.   RSyncCounter counter = new SyncCounter();
+53.
+54.   RThread thread1 = new Runner(counter);
+55.   RThread thread2 = new Runner(counter);
+56.
+57.   thread1->start();
+58.   thread2->start();
+59.   
+60.   thread1.join();
+61.   thread2.join();
+62.
+63.   System::out->println("Final count: " + String::valueOf(counter->getCount()));
+64. }
+65.
+66. main_function = app_main;
+67.
 ```
 
-The `sync_lock` operator may be applied to any reference type. It is recommended that the operator be used
-whenever shared objects are being accessed or modified by multiple threads.
+In the example above, the `sync_lock` guarantees that the final count will be 2000.
+Without the `sync_lock`, the value of the final count cannot be guranteed.
+
+The `sync_lock` operator may be used with any non-null reference of any type. It is recommended
+that the operator be used whenever shared objects are being accessed or modified by multiple threads.
