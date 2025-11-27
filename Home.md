@@ -123,7 +123,7 @@ class but **_may_** inherit (i.e. implement) as many interfaces as is necessary 
 11.
 ```
 
-Interfaces _must_ be applied to `Object`-derived classes. A class that is implementing an interface should use
+Interfaces **_must_** be applied to `Object`-derived classes. A class that is implementing an interface should use
 the syntax illustrated below.
 
 ```cpp
@@ -140,6 +140,26 @@ the syntax illustrated below.
 10.     vint variableName; // data member
 11. };
 12. 
+```
+
+For the purposes of improving readability and to visually distinguish between the class being inherited and
+the interface(s) being implemented, the marco keywords "extends" and "implements" have define. As such the
+above interface and class declarations would appear as follows:
+
+```java
+interface MyInterface extends Interface
+{
+   // details
+};
+```
+
+and
+
+```java
+class CustomClass extends public Object implements MyInterface
+{
+   // details
+};
 ```
 
 Additionally, all interfaces implicitly include virtual access to the public member functions from class `Object`,
@@ -200,7 +220,7 @@ The ARO Library has adopted a simplified convention for handling reference types
 3.  class CustomClass; // forward declaration
 4.  typedef Ref<CustomClass> RCustomClass; // reference type
 5.  
-6.  class CustomClass : public Object, public MyInterface
+6.  class CustomClass extends public Object implements public MyInterface
 7.  {
 8.    public:
 9.      CustomClass(); // default constructor
@@ -540,7 +560,7 @@ will result in an `IOException` being thrown indicating that the object is not a
 3. 
 4. using namespace aro;
 5. 
-6. class StreamObject : public Object, public io::Streamable<StreamObject>
+6. class StreamObject extends public Object implements public io::Streamable<StreamObject>
 7. {
 8.    public:
 9.       StreamObject(vint id=0, RString str="", vfloat bal=0.0f)
@@ -640,7 +660,7 @@ data from a stream is a logic error and will most likely lead to data corruption
 ```cpp
 1.  #include "StreamObject.h"
 2.  
-3.  class StreamDerived : public StreamObject, public io::Streamable<StreamDerived>
+3.  class StreamDerived extends public StreamObject implements public io::Streamable<StreamDerived>
 4.  {
 5.    public:
 6.       StreamDerived(vint id=0, RString str="", vfloat bal=0.0f, RString type, vlong version)
@@ -695,7 +715,7 @@ when the current thread exits the scope in which the `sync_lock` operator was ap
 5.  class SyncCounter;
 6.  typedef Ref<SyncCounter> RSyncCounter;
 7.
-8.  class SyncCounter : public Object
+8.  class SyncCounter extends public Object
 9.  {
 10.    public:
 11.       virtual void increment()
@@ -718,7 +738,7 @@ when the current thread exits the scope in which the `sync_lock` operator was ap
 28.      vint count = 0;
 29. };
 30.
-31. class Runner : public Thread
+31. class Runner extends public Thread
 32. {
 33.    public:
 34.       Runner(RSyncCounter count) : counter(count) {}

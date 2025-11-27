@@ -28,7 +28,7 @@
 
 </details>
 
-## 2. [The ARO Core (aro)](the-aro-core)
+## 2. [The ARO Core (aro)](namespace-aro)
 
 <details>
 <summary>Click to Expand</summary>
