@@ -373,12 +373,25 @@ void printInt(vint num)
 
 for_each(intArr, printInt); // calls the printInt function for each item in the intArr array
 
+
 void printObject(RObject obj)
 {
-   System::out->println(obj->getType() + '[' + obj + ']');
+   System::out->println(obj->getType() + "[" + obj + "]");
 }
 
 for_each(strVec, printObject); // calls the printObject function for each element in the strVec collection
+
+
+// you may also use lambda functions inline with for_each
+vint total = 0;
+
+for_each(intArr, [&total](vint num){
+   System::out->println("Total: " + String::valueOf(total) + ", Num: " + String::valueOf(num));
+   total = total + num;
+});
+
+System::out->println("Final Total: " + String::valueOf(total));
+
 ```
 
 ## Reference Type Checking and Casting
