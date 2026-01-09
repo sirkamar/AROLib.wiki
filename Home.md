@@ -27,50 +27,64 @@
 
 ## Introduction
 
-The Advanced References and Objects (ARO) Library for C++ is collection of classes
-and supporting utilities that form a class hierarchy having the class `aro::Object`
-as its root (i.e. the base class). The class `aro::Object` defines and implements
-behaviours (i.e. member functions) that are common to all objects. All classes in
-the ARO Library are derived either from the class `aro::Object` or from other
-`aro::Object`-derived classes. Users of the ARO Library are similarly required to
-have their classes derived (i.e. inherit) from class `aro::Object` or one of its derived classes in order to effectively use the library.
+The Advanced References and Objects (ARO) Library for C++ is collection of
+classes and supporting utilities that form a class hierarchy having the class
+[`aro::Object`](aro-Object) as its root (i.e. the base class). The class
+[`aro::Object`](aro-Object) defines and implements behaviours (i.e. member
+functions) that are common to all objects. All classes in the ARO Library
+are derived either from the class [`aro::Object`](aro-Object) or from other
+[`aro::Object`](aro-Object)-derived classes. Users of the ARO Library are
+similarly required to have their classes derived (i.e. inherit) from class
+[`aro::Object`](aro-Object) or one of its derived classes in order to
+effectively use the library.
 
 ## Naming Convention
 
 The ARO Library uses a very easily understood naming convention that makes reading
-the code much simpler. All created type names such as classes begin with an uppercase letter, while the names of all variables, functions and namespaces begin with a lowercase letter. If the name of a class, function, variable or namespace is composed
+the code much simpler. All created type names such as classes begin with an uppercase
+letter, while the names of all variables, functions and namespaces begin with a
+lowercase letter. If the name of a class, function, variable or namespace is composed
 of multiple words each of the subsequent words begin with an uppercase letter (e.g.
-CustomClassName, or varFunctName).
+_CustomClassName_, or _varFunctName_).
 
 Constants defined within the ARO Library are declared using all uppercase letters,
 while utility operators/operations use all lowercase letters. If the name of a
 constant or utility operator is composed of multiple words, each word is
-separated using an underscore (e.g. CONST_NAME, or util_operator).
+separated using an underscore (e.g. _CONST_NAME_, or _util_operator_).
 
 ## Namespaces
 
 All of the classes and functions in the ARO Library are categorized into groups
-(i.e. namespaces) to make them easier to identify and to import. Each namespace corresponds to a folder on the file system. A namespace folder contains the
-header files for all the classes and utilities categorized as belonging to that namespace. All users of the library are required to add **_"#include <aro/core.hpp>"_** to their header or source files which will automatically include all the class files
-and related utilities belonging to the aro namespace (referred to as the ARO Core).
+(i.e. namespaces) to make them easier to identify and to import. Each namespace
+corresponds to a folder on the file system. A namespace folder contains the
+header files for all the classes and utilities categorized as belonging to
+that namespace. All users of the library are required to add **_"#include
+<aro/core.hpp>"_** to their header or source files which will automatically
+include all the class files and related utilities belonging to the
+[`aro`](aro) namespace (also referred to as the ARO Core).
 
-Header files in the library are typically named for the classes they contain or the utility they implement. Therefore,
-for example, one would use the statement **_"#include <aro/util/date.hpp>"_** to import the class `aro::util::Date` into
-a header or source file, or alternatively use the statement **_"#include <aro/util/all.hpp>"_** to import all the header
-files belonging to the `aro::util` namespace.
+Header files in the library are typically named for the classes they contain
+or the utility they implement. Therefore, for example, one would use the
+statement **_"#include <aro/util/date.hpp>"_** to import the class
+`aro::util::Date` into a header or source file, or alternatively use the
+statement **_"#include <aro/util/all.hpp>"_** to import all the header files
+belonging to the `aro::util` namespace.
 
-When a class is being used by other classes and functions that are not members of the same namespace, the class name
-must be preceded by its namespace specifier (e.g. `aro::Object`), or the C++ **_using_** directive must be employed.
-For simplicity, this document will hereinafter assume that the **_using namespace aro_** directive is applied to all
-code snippets and examples.
+When a class is being used by other classes and functions that are not members
+of the same namespace, the class name must be preceded by its namespace specifier
+(e.g. [`aro::Object`](aro-Object)), or the C++ **_using_** directive must be
+employed. For simplicity, this document will hereinafter assume that the
+**_using namespace aro_** directive is applied to all code snippets and examples.
 
-The wiki for the repository provides a detailed description of each of the library's namespaces and their members.
+The wiki for the repository provides a detailed description of each of the
+library's namespaces and their members.
 
 ## Data Types
 
-Data types in the ARO Library fall into one of two categories: value types or reference types. The value types are copied
-when assigned to variables or passed as parameters to functions, i.e. instances are passed by value, while reference types
-enable functions to directly access the original object, i.e. instances are passed by reference.
+Data types in the ARO Library fall into one of two categories: value types or reference types. The value types
+are so named because their value is copied when assigned to variables or passed as parameters to functions,
+i.e. instances are passed by value. Reference types, however, enable directly access the originally created
+object, i.e. instances are passed by reference.
 
 ## Primitives
 
@@ -94,13 +108,13 @@ development process and are both integral to the library’s design.
 
 A class (also called an “object class”) is an implementation of the properties and behaviours (i.e. data members and
 member functions) of a certain type of object. An interface, however, is a general specification of behaviours that
-a set of object classes must implement. All object classes in the ARO Library have class `Object` as their direct or
-indirect base class, while all interfaces inherit from the interface `Interface` directly or otherwise inherit one
-or more existing interfaces.
+a set of object classes must implement. All object classes in the ARO Library have class [`Object`](aro-Object) as
+their direct or indirect base class, while all interfaces inherit from the interface [`Interface`](aro-Interface)
+directly or otherwise inherit one or more existing interfaces.
 
-An interface typically includes only “pure virtual” (i.e. abstract) functions, but may also include
-static constant data members. **_Note: It is against the contract of the ARO Library to include concrete
-member functions or non-static non-constant data members in interface declarations._**
+An interface typically includes only “pure virtual” (i.e. abstract) functions, but (although not recommended) may
+also include static constant data members.</br> **_Note: It is against the contract of the ARO Library to include
+concrete member functions or non-static non-constant data members in interface declarations._**
 
 The default access type for all member functions and data members declared in an interface is **public**, while the
 default access type for class members is **private**. As a general rule, all public and protected member functions
@@ -123,8 +137,8 @@ class but **_may_** inherit (i.e. implement) as many interfaces as is necessary 
 11.
 ```
 
-Interfaces **_must_** be applied to `Object`-derived classes. A class that is implementing an interface should use
-the syntax illustrated below.
+An interface **_must_** be applied to [`Object`](aro-Object)-derived classes. A class that is implementing an interface
+should use the syntax illustrated below.
 
 ```cpp
 1.  #include "MyInterface.h"
@@ -143,8 +157,8 @@ the syntax illustrated below.
 ```
 
 For the purposes of improving readability and to visually distinguish between the class being inherited and
-the interface(s) being implemented, the marco keywords "extends" and "implements" have define. As such the
-above interface and class declarations would appear as follows:
+the interface(s) being implemented, the marco keywords `extends` and `implements` have been defined. As such
+the above interface and class declarations would appear as follows:
 
 ```java
 interface MyInterface extends Interface
@@ -156,26 +170,26 @@ interface MyInterface extends Interface
 and
 
 ```java
-class CustomClass extends public Object implements MyInterface
+class CustomClass extends public Object implements public MyInterface
 {
    // details
 };
 ```
 
-Additionally, all interfaces implicitly include virtual access to the public member functions from class `Object`,
-as such they can be invoked directly from references to interface types.
+It should be noted that all interfaces implicitly include virtual access to the public member functions from class
+[`Object`](aro-Object). As such, those member functions can be invoked directly from references to interface types.
 
 ## Automatic Reference Management
 
 All object instances created from ARO Library classes or classes derived from them, are required to be dynamically
-instantiated using the C++ **new** operator. As such, the library provides an Automatic Reference Management (ARM)
+instantiated using the C++ `new` operator. As such, the library provides an Automatic Reference Management (ARM)
 facility to simplify memory management and monitoring. The ARM facility includes a garbage collector that is
 responsible for the automatic deallocation of memory when it determines that no active references to an object
-remains within an application. As such users of the ARO Library should _never_ explicitly use the **delete**
+remains within an application. As such users of the ARO Library should **_never_** explicitly use the `delete`
 operator on any object instance created from a class defined by or derived from a class in the library.
 
 The ARM facility defines the template `Ref` that is used to
-manage raw pointers from the **new** operator.
+manage raw pointers from the `new` operator.
 
 ```cpp
 Ref<Object> obj = new Object();
@@ -191,9 +205,9 @@ instances, respectively, of the template `Ref`.
 Ref<String> str = obj->toString();
 ```
 
-To prevent accidental incorrect usage of the raw pointer returned by the **new** operator, the ARO Library provides
-a wrapper template `rnew` to safely instantiate and return a reference to an instance of a given class. The required
-constructor parameters, if any, should be specified within the parentheses as usual.
+To prevent accidental incorrect usage of the raw pointer returned by the `new` operator, the ARO Library provides
+a wrapper template `rnew` to safely instantiate and return a reference to an instance of a given class. Any
+constructor parameters, if required, should be specified within the parentheses as usual.
 
 ```cpp
 // never do this, as it will cause a memory leak
@@ -203,7 +217,7 @@ new String("Text")->toUpperCase();
 Ref<String> str = new String("Text");
 str->toUpperCase();
 
-// or use rnew to create a temporary reference
+// or use rnew to create a reference
 rnew<String>("Text")->toUpperCase();
 ```
 
@@ -227,6 +241,7 @@ The ARO Library has adopted a simplified convention for handling reference types
 10.     CustomClass(RCustomClass rcc); // copy constructor
 11.     // other constructors, member functions, and data members
 12. };
+13.
 ```
 
 As a result, declaring a reference to an instance of `CustomClass` may be simplified to:
@@ -236,7 +251,7 @@ RCustomClass rcc = new CustomClass();
 ```
 
 The reference types for all object classes and interfaces defined within the library have been similarly redefined
-to conform to this convention, e.g. class `Object` references are declared as follows:
+to conform to this convention, e.g. class [`Object`](aro-Object) references are declared as follows:
 
 ```cpp
 RObject obj = new Object();
@@ -252,7 +267,7 @@ called the null reference. It is type convertible to all reference types and may
 or used to clear a reference from pointing to an object. By default, all uninitialized references are equivalent to the
 null reference unless and until an object is assigned it. Any attempt to initialize a reference with a null pointer,
 or to dereference an uninitialized reference (or a reference that has been assigned the null reference) will cause
-a `NullException` to be thrown.
+a [`NullException`](aro-NullException) to be thrown.
 
 ```cpp
 RObject obj = new Object(); // declare and initialize obj
@@ -263,13 +278,13 @@ if(obj == nullref)
     System::out->println("obj is null");
 ```
 
-As the throwing of a `NullException` is typically a runtime error caused by a flaw in program design rather than as
-a normal expected possible error condition, it is only listed in the _@throws_ section of function specifications
-in the repository's wiki, where it may be explicitly thrown by the function.
+As the throwing of a [`NullException`](aro-NullException) is typically a runtime error caused by a flaw in program
+design rather than as a normal expected possible error condition, it is only listed in the _@throws_ section of
+function specifications in the repository's wiki, where it may be explicitly thrown by the function.
 
 Performance wise, it is helpful to clear references that are no longer needed by assigning them the null reference. This
-enables the ARM facility to more quickly identify objects that are no longer actively referenced and therefore eligible for
-automatic memory deallocation.
+enables the ARM facility to more quickly identify objects that are no longer actively referenced and are therefore eligible
+for automatic memory deallocation.
 
 ## The “this” Reference
 
@@ -284,11 +299,12 @@ System::out->println(thisref->toString());
 
 ## Array References
 
-The ARO Library has defined the `Object`-derived template class `Array`, which represents a single dimension array.
-An `Array` class instance may be of any value type (e.g. `vint`, `vfloat`, etc.) or reference type (e.g. `Object`,
-`String`, etc.), or even an array of array references. The ARO Library has, however, also defined the template class
-`Array2D` to embody 2 Dimensional arrays (i.e. array of arrays). Note that, similarly to that done for value types,
-the type parameter for `Array` and `Array2D` instances should be the class or interface name, not the reference type name.
+The ARO Library has defined the [`Object`](aro-Object)-derived template class [`Array`](aro-Array), which represents
+a single dimension array. An [`Array`](aro-Array) class instance may be of any value type (e.g. `vint`, `vfloat`, etc.)
+or reference type (e.g. [`Object`](aro-Object), [`String`](aro-String), etc.), or even an array of array references.
+The ARO Library has, however, also defined the template class [`Array2D`](aro-Array2D) to embody 2 Dimensional arrays
+(i.e. array of arrays). Note that, as is the case for value types, the type parameter for [`Array`](aro-Array) and
+[`Array2D`](aro-Array2D) instances should be the class or interface name, not the reference type name.
 For example:
 
 ```cpp
@@ -318,10 +334,10 @@ RArray2D<String> strArr = { {"1", "2", "3", "4"}, {"6", "7"}, {"8", "9", "10"} }
 ## String References
 
 For simplicity, the ARO Library has been customized to seamlessly interact with C++ native string literals by treating
-them, as much as is possible, as instances of class `String`. As a result, a native string literal can be used in any
-situation where a reference to a `String` object is required, such as being used as a function parameter. String literals,
-however, cannot be directly dereferenced and must first be assigned to a regular string reference variable in order to
-access any class `String` member functions.
+them, as much as is possible, as instances of class [`String`](aro-String). As a result, a native string literal can be
+used in any situation where a reference to a [`String`](aro-String) object is required, such as being used as a function
+parameter. String literals, however, cannot be directly dereferenced and must first be assigned to a regular string
+reference variable in order to access any class [`String`](aro-String) member functions.
 
 ```cpp
 // initialize explicitly via call to constructor
@@ -331,8 +347,8 @@ RString str = new String("a string text");
 RString str2 = "another string";
 ```
 
-It should be noted that, performance wise, it is more efficient to initialize `String` references via direct assignment
-than via an explicit call to the constructor.
+It should be noted that, performance wise, it is more efficient to initialize [`String`](aro-String) references via
+direct assignment than via an explicit call to the constructor.
 
 ## Operators and References
 
@@ -359,16 +375,16 @@ Note:
 The equality and inequality operators do not actually compare the objects being pointed to by the references but
 rather the system memory address (i.e. pointer value) of the objects being referenced. As such the operators are
 used to determine whether or not two references are pointing to the same exact object. This is also the default
-implementation of the `Object::equals(RObject)` member function. Derived classes may, however, override the `equals`
-member function to provide a value-based equality comparison.
+implementation of the [`Object::equals(RObject)`](aro-Object#virtual-bool-equalsrobject-obj) member function.
+Derived classes may, however, override the `equals` member function to provide a value-based equality comparison.
 
 ## Collection Iteration
 
 For ease of use, the ARO Library has included support for the “range-based for” iteration operation to allow for
-simplified traversal over the elements of an `Array` instance, or an iterable collection (i.e. any class that
-implements the `Iterable` interface), such as `ArrayList`, `LinkedList`, `Vector` or several other collection
-implementations within the ARO Utilities namespace. Please note: the “range-based for” iteration provides a
-_read-only_ view of an Array or an iterable collection.
+simplified traversal over the elements of an [`Array`](aro-Array) instance, or an iterable collection (i.e. any
+class that implements the [`Iterable`](aro-Iterable) interface), such as `ArrayList`, `LinkedList`, `Vector` or
+several other collection implementations within the ARO Utilities namespace. Please note: the “range-based for”
+iteration provides a _read-only_ view of an [`Array`](aro-Array) or an iterable collection.
 
 ```cpp
 RArray<vint> intArr = {1, 2, 3, 4, 5};
@@ -421,9 +437,9 @@ a base type reference cannot be directly assigned to a reference of a derived ty
 be directly assigned to each other.
 
 The ARO Library has provided the `type_cast` operator for explicitly converting between reference types. Reference type
-casting is performed along hierarchies. Attempting to cast a reference to an unrelated type causes a `CastException`
-to be thrown. As such the `type_of` operator is provided to check if a referenced object is of a specific type
-(or one of its derived types). The target class or type name be specified in angle brackets.
+casting is performed along hierarchies. Attempting to cast a reference to an unrelated type causes a
+[`CastException`](aro-CastException) to be thrown. As such the `type_of` operator is provided to check if a referenced
+object is of a specific type (or one of its derived types). The target class or type name be specified in angle brackets.
 
 ```cpp
 RString str = "a string text"; // create a String object
@@ -436,8 +452,8 @@ if(type_of<String>(obj))
 
 ## The Weak Reference
 
-The template class `Weak` is provided by the ARO Core as a wrapper object that maintains a weak reference to an
-instance of a class. The reference is considered as “weak” because it is not monitored by the _ARM facility_.
+The template class [`Weak`](aro-Weak) is provided by the ARO Core as a wrapper object that maintains a weak reference
+to an instance of a class. The reference is considered as “weak” because it is not monitored by the _ARM facility_.
 Therefore, the existence of a weak reference to an object will not prevent the automatic deletion of memory allocated
 to that object. This is useful especially as it relates to preventing the circular reference problem (where two or
 more objects each hold active references to the other and therefore prevents any of them from being finalized and
@@ -548,8 +564,9 @@ Input/Output namespace (i.e. `aro::io`). The library provides built-in support f
 types `vint`, `vbool`, `vchar`, `vlong`, `vshort`, `vfloat` and `vdouble`. It also offers streaming capabilities
 for class objects via the `Streamable` template interface. By implementing the `Streamable` interface a class enables
 its instances to be written to an `ObjectOutputStream` and read from an `ObjectInputStream`. The ARO Core classes
-`Array`, `Array2D`, `String`, and the wrapper classes `Int`, `Bool`, `Char`, `Long`, `Short`, `Float` and `Double`
-all implement the `Streamable` interface.
+[`Array`](aro-Array), [`Array2D`](aro-Array2D), [`String`](aro-String), and the wrapper classes [`Int`](aro-Int),
+[`Bool`](aro-Bool), [`Char`](aro-Char), [`Long`](aro-Long), [`Float`](aro-Float), [`Short`](aro-Short) and
+[`Double`](aro-Double) all implement the `Streamable` interface.
 
 Note: An attempt to transmit an object instance for a class that does not implement the `Streamable` interface
 will result in an `IOException` being thrown indicating that the object is not a valid `Streamable` instance.
