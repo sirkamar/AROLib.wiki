@@ -7,6 +7,8 @@ _aro::Object_ **&lt;-** _aro::Bool_
 **Implements interfaces:**  
 aro::Cloneable&lt;aro::Bool&gt;, aro::Comparable&lt;aro::Bool&gt;, aro::io::Streamable&lt;aro::Bool&gt;
 
+using RBool = Ref&lt;Bool&gt;;
+
 ##
 
 class Bool  
@@ -93,12 +95,12 @@ returns the boolean value `true` if the string value, ignoring case, equals "tru
 
 reads the `Bool` object’s properties from the specified ObjectInputStream.
 
-**_@Throws_** IOException: error occurred while reading from stream.<br/>
+**_@Throws_** IOException: error occurred while reading from stream.  
 **_@Overrides_** readObject in interface io::Streamable&lt;[Bool](aro-Bool)&gt;
 
 ### **virtual void writeObject(io::RObjectOutputStream s)**
 
 writes the `Bool` object’s properties to the specified ObjectOutputStream.
 
-**_@Throws_** IOException: error occurred while writing to the stream.<br/>
+**_@Throws_** IOException: error occurred while writing to the stream.  
 **_@Overrides_** writeObject in interface io::Streamable&lt;[Bool](aro-Bool)&gt;
