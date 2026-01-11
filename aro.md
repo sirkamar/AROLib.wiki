@@ -51,12 +51,12 @@ Name | Description
 
 Name | Description
 --- | ---
-[for_each](Home#collection-iteration) | Applies a custom operation to each element in an array or iterable collection.
-[main_function](Home#the-main-function) | Used to designate a global or public static function as the program's main function.
-[nullref](Home#the-null-reference) | Global reference constant that is used to reinitialize reference variables.
-[Ref&lt;T&gt;](Home#automatic-reference-management) | Used to declare a reference variable to an object class or interface type.
-[rnew&lt;T&gt;](Home#automatic-reference-management) | Used to safely instantiate an instance of an object class type and return a reference to that instance.
-[sync_lock](Home#multithreading-synchronization) | Applies thread synchronization lock to object instance.
-[thisref](Home#the-this-reference) | Evaluates to a reference constant within a class that refers to the class instance itself.
-[type_cast&lt;T&gt;](Home#reference-type-checking-and-casting) | Casts (i.e. converts) a reference from one type to a related type.
-[type_of&lt;T&gt;](Home#reference-type-checking-and-casting) | Determines if an object instance is an instance of, or is derived from, a specific type.
+[for_each](aro-CoreUtils#for_eachcollection-function) | Applies a custom operation to each element in an array or iterable collection.
+[main_function](aro-CoreUtils#main_function) | Used to designate a global or public static function as the program's main function.
+[nullref](aro-CoreUtils#nullref) | Global reference constant that is used to reinitialize reference variables.
+[Ref&lt;T&gt;](aro-CoreUtils#reft) | Used to declare a reference variable to an object class or interface type.
+[rnew&lt;T&gt;](aro-CoreUtils#rnewtargs) | Used to safely instantiate an instance of an object class type and return a reference to that instance.
+[sync_lock](aro-CoreUtils#sync_lock) | Applies thread synchronization lock to object instance.
+[thisref](aro-CoreUtils#thisref) | Evaluates to a reference constant within a class that refers to the class instance itself.
+[type_cast&lt;T&gt;](aro-CoreUtils#type_oftitem) | Casts (i.e. converts) a reference from one type to a related type.
+[type_of&lt;T&gt;](aro-CoreUtils#type_casttitem) | Determines if an object instance is an instance of, or is derived from, a specific type.

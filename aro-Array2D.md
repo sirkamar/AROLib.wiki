@@ -1,73 +1,126 @@
-# class Array2D&lt;T&gt; final
+# class Array2D&lt;T&gt;
 
-_aro::Object_ **&lt;-** _aro::Array&lt;aro::Array&lt;T&gt;&gt;_
+namespace [`aro`](aro)
 
-**Implements interfaces:** _aro::Cloneable&lt;aro::Array2D&lt;T&gt;&gt;_, _aro::io::Streamable&lt;aro::Array2D&lt;T&gt;&gt;_
+_aro::Object_ **&lt;-** _aro::Array2D&lt;T&gt;_
 
-**Parameter Types:** T - the data type of the array elements
+**Implements interfaces:**  
+_aro::Cloneable&lt;aro::Array2D&lt;T&gt;&gt;_, _aro::io::Streamable&lt;aro::Array2D&lt;T&gt;&gt;_
 
-The template class Array2D is a typedef shortcut for an Array&lt;Array&lt;T&gt;&gt; template specialization which encapsulates the standard 2-dimensional array type, i.e. array-of-arrays, into an object type with error checking ability. The Array2D data elements can be of any primitive type or, an object class or interface reference type. When creating an Array2D object the type parameter must be specified in angular brackets.
+**Parameter Types:**  
+T - the type of the elements in the array
 
-## Public member functions
+using RArray2D&lt;T&gt; = Ref&lt;Array2D&lt;T&gt;&gt;
 
-### `Array2D(vint rows)`
+## <!-- horizontal separator -->
 
-creates a new Array2D with the specified size. The internal arrays are set to null and must be initialized separately.
+class **`Array2D<T>`** final  
+&nbsp;&nbsp;&nbsp;&nbsp;extends **[`Object`](aro-Object)**  
+&nbsp;&nbsp;&nbsp;&nbsp;implements **[`Cloneable`](aro-Cloneable)`<`[`Array2D`](aro-Array2D)`<T> >`**, **`io::Streamable <`[`Array2D`](aro-Array2D)`<T> >`**
 
-_@throws_ ArgumentException: if specified array size is less than zero.
+The template `Array2D<T>` type is an alias for an `Array<Array<T>>` template specialization
+which encapsulates the standard 2-dimensional array type, i.e. array-of-arrays, into an object type with
+error checking ability. The `Array2D` elements can be of any primitive or reference type.
 
-### `Array2D(RArray2D<T> arr)`
+## Public Data Members
 
-creates a new Array2D with the same size and data elements as the array arr
+### **const vint length**
 
-### `Array2D(vint rows, vint cols)`
+the length of the `Array2D`. The length cannot be altered once created.
 
-creates a new Array2D with the specified size, i.e. rows, and initializes the internal arrays instances with the specified value, i.e. cols, as their size.
+## Public Constructors
 
-_@throws_ ArgumentException: if any of the specified array dimensions are negative.
+### **Array2D(vint rows)**
 
-### `virtual RObject clone()`
+constructs a newly allocated `Array2D` instance with the specified size. The internal arrays are set to null and must be initialized separately.
 
-Creates and returns a copy of this Array2D object instance.
+**_@Throws_** [ArgumentException](aro-ArgumentException): if specified array size is less than zero.
 
-_@overrides_ class Object
+### **Array2D([RArray2D](aro-Array2D)&lt;T&gt; arr)**
 
-### `virtual RArray2D<T> copyOf(vint newSize)`
+constructs a newly allocated `Array2D` instance with the same size and data elements as the array arr
 
-creates and returns a new array of specified size containing a copy of the data elements from the current array starting from element 0 up to the lesser of the specified size or current array length.
+### **Array2D(vint rows, vint cols)**
 
-_@throws_ ArgumentException: specified size is less than zero.
+constructs a newly allocated `Array2D` instance of size specified by `rows`, and creates the internal array instances of size specified by `cols`.
 
-### `virtual RArray2D<T> copyOf(vint offset, vint newSize)`
+**_@Throws_** [ArgumentException](aro-ArgumentException): if any of the specified array dimensions are negative.
 
-creates and returns a new array of specified size containing a copy of the data elements from the current array starting from the specified element offset up to the lesser of the specified size or current array length.
+## Public Member Functions
 
-_@throws_ IndexException: array offset index is out of bounds.<br/>
-_@throws_ ArgumentException: specified size is less than zero.
+### **virtual [RObject](aro-Object) clone()**
 
-### `virtual void copy(vint destPos, RArray2D<T> src, vint srcPos, vint num)`
+Creates and returns a copy of this `Array2D` object instance.
+
+**_@Overrides_** [clone](aro-Object#virtual-robject-clone) in class [Object](aro-Object)
+
+### **virtual [RArray](aro-Array)&lt;T&gt; get(vint index) final**
+
+Retrieves the sub-array at specified index. This is equivalent to
+using the subcript operator on an `Array2D` reference variable, e.g.
+
+```cpp
+RArray2D<vint> arr = {{1, 2}, {3, 4}};
+RArray<vint> arr1 = arr->get(1);
+RArray<vint> arr2 = arr[1];
+System::out->println("Values are " + String::valueOf(arr1)
+    + " and " + String::valueOf(arr2));
+
+vint num1 = arr->get(0)->get(1); // value 2
+vint num2 = arr[1][0]; // value 3
+System::out->println("Values are " + String::valueOf(num1)
+    + " and " + String::valueOf(num2));
+```
+
+### **virtual void set(vint index, [RArray](aro-Array)&lt;T&gt; item) final**
+
+Updates, i.e. replaces, the sub-array at the specified index. This
+is equivalent to using subscript operator on an `Array2D` reference
+variable, e.g.
+
+```cpp
+RArray2D<vint> arr = {{1, 2}, {3, 4}};
+arr->set(0, {5, 6});
+arr[1] = {7, 8};
+System::out.println(arr);
+
+arr->get(0)->set(1, 0);
+arr[1][0] = 9;
+System::out.println(arr);
+```
+
+### **virtual [RArray2D](aro-Array2D)&lt;T&gt; copyOf(vint newSize)**
+
+creates and returns a new `Array2D` of specified size containing a copy of the data elements from the current array starting from element 0 up to the lesser of the specified size or current array length.
+
+**_@Throws_** [ArgumentException](aro-ArgumentException): specified size is less than zero.
+
+### **virtual [RArray2D](aro-Array2D)&lt;T&gt; copyOf(vint offset, vint newSize)**
+
+creates and returns a new `Array2D` of specified size containing a copy of the data elements from the current array starting from the specified element offset up to the lesser of the specified size or current array length.
+
+**_@Throws_** [IndexException](aro-IndexException): array offset index is out of bounds.  
+**_@Throws_** [ArgumentException](aro-ArgumentException): specified size is less than zero.
+
+### **virtual void copy(vint destPos, [RArray2D](aro-Array2D)&lt;T&gt; src, vint srcPos, vint num)**
 
 copies num data elements from array src beginning at index srcPos into current array beginning at index destPos.
 
-_@throws_ IndexException: array index is out of bounds.<br/>
-_@throws_ ArgumentException: number of elements to copy exceeds available.
+**_@Throws_** [IndexException](aro-IndexException): array index is out of bounds.  
+**_@Throws_** [ArgumentException](aro-ArgumentException): number of elements to copy exceeds available.
 
 ## Protected member functions
 
-### `virtual void finalize() final`
+### **virtual void readObject(io::RObjectInputStream s)**
 
-executes the native array deallocation process.
+reads the properties of the `Array2D` from the specified ObjectInputStream.
 
-### `virtual void writeObject(io::RObjectOutputStream s)`
+**_@Throws_** IOException: error occurred while reading from stream.  
+**_@Overrides_** readObject in interface Streamable&lt;[Array2D](aro-Array2D)&lt;T&gt;&gt;
 
-writes the Array2D’s properties to the specified ObjectOutputStream.
+### **virtual void writeObject(io::RObjectOutputStream s)**
 
-_@throws_ IOException: error occurred while writing to the stream.<br/>
-_@overrides_ interface io::StreamType&lt;Array2D&lt;T&gt;&gt;
+writes the properties of the `Array2D` to the specified ObjectOutputStream.
 
-### `virtual void readObject(io::RObjectInputStream s)`
-
-reads the Array2D’s properties from the specified ObjectInputStream.
-
-_@throws_ IOException: error occurred while reading from stream.<br/>
-_@overrides_ interface io::StreamType&lt;Array2D&lt;T&gt;&gt;
+**_@Throws_** IOException: error occurred while writing to the stream.  
+**_@Overrides_** writeObject in interface Streamable&lt;[Array2D](aro-Array2D)&lt;T&gt;&gt;

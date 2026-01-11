@@ -1,10 +1,14 @@
 # class ArgumentException
 
-_aro::Object_ **&lt;-** _aro::Exception_ **&lt;-** _aro::ArgumentException_
-
 namespace [`aro`](aro)
 
-class **`ArgumentException`**</br>
+_aro::Object_ **&lt;-** _aro::Exception_ **&lt;-** _aro::ArgumentException_
+
+using RArgumentException = Ref&lt;ArgumentException&gt;
+
+## <!-- horizontal separator -->
+
+class **`ArgumentException`**  
 &nbsp;&nbsp;&nbsp;&nbsp;extends **[`Exception`](aro-Exception)**
 
 An instance of `ArgumentException` is thrown to indicate that a function was

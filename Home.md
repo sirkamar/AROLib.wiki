@@ -113,7 +113,7 @@ their direct or indirect base class, while all interfaces inherit from the inter
 directly or otherwise inherit one or more existing interfaces.
 
 An interface typically includes only “pure virtual” (i.e. abstract) functions, but (although not recommended) may
-also include static constant data members.</br> **_Note: It is against the contract of the ARO Library to include
+also include static constant data members.<br/> **_Note: It is against the contract of the ARO Library to include
 concrete member functions or non-static non-constant data members in interface declarations._**
 
 The default access type for all member functions and data members declared in an interface is **public**, while the
@@ -795,7 +795,8 @@ when the current thread exits the scope in which the `sync_lock` operator was ap
 ```
 
 In the example above, the `sync_lock` guarantees that the final count will be 2000.
-Without the `sync_lock`, the value of the final count cannot be guranteed.
+Without the `sync_lock`, the value of the final count cannot be guaranteed.
 
-The `sync_lock` operator may be used with any non-null reference of any type. It is recommended
-that the operator be used whenever shared objects are being accessed or modified by multiple threads.
+The `sync_lock` operator may be used with any non-null reference of any type. It is
+recommended that the operator be used whenever shared objects are being accessed or
+modified by multiple concurrent threads.
