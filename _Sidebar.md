@@ -68,20 +68,20 @@
 
 </details>
 
-### 2a. Core Utilities
+### 2a. [Core Utilities](aro-CoreUtils)
 
 <details>
 <summary>Click to Expand</summary>
 
-- [for_each](home#collection-iteration)
-- [main_function](home#the-main-function)
-- [nullref](home#the-null-reference)
-- [Ref&lt;T&gt;](home#automatic-reference-management)
-- [rnew&lt;T&gt;](home#automatic-reference-management)
-- [sync_lock](home#multithreading-synchronization)
-- [thisref](home#the-this-reference)
-- [type_cast&lt;T&gt;](home#reference-type-checking-and-casting)
-- [type_of&lt;T&gt;](home#reference-type-checking-and-casting)
+- [for_each](aro-CoreUtils#for_eachcollection-function)
+- [main_function](aro-CoreUtils#main_function)
+- [nullref](aro-CoreUtils#nullref)
+- [Ref&lt;T&gt;](aro-CoreUtils#reft)
+- [rnew&lt;T&gt;](aro-CoreUtils#rnewtargs)
+- [sync_lock](aro-CoreUtils#sync_lock)
+- [thisref](aro-CoreUtils#thisref)
+- [type_cast&lt;T&gt;](aro-CoreUtils#type_casttitem)
+- [type_of&lt;T&gt;](aro-CoreUtils#type_oftitem)
 
 </details>
 

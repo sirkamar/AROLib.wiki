@@ -58,5 +58,5 @@ Name | Description
 [rnew&lt;T&gt;](aro-CoreUtils#rnewtargs) | Used to safely instantiate an instance of an object class type and return a reference to that instance.
 [sync_lock](aro-CoreUtils#sync_lock) | Applies thread synchronization lock to object instance.
 [thisref](aro-CoreUtils#thisref) | Evaluates to a reference constant within a class that refers to the class instance itself.
-[type_cast&lt;T&gt;](aro-CoreUtils#type_oftitem) | Casts (i.e. converts) a reference from one type to a related type.
-[type_of&lt;T&gt;](aro-CoreUtils#type_casttitem) | Determines if an object instance is an instance of, or is derived from, a specific type.
+[type_cast&lt;T&gt;](aro-CoreUtils#type_casttitem) | Casts (i.e. converts) a reference from one type to a related type.
+[type_of&lt;T&gt;](aro-CoreUtils#type_oftitem) | Determines if an object instance is an instance of, or is derived from, a specific type.
