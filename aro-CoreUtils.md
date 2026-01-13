@@ -1,6 +1,6 @@
 # ARO Core Utilities
 
-namespace aro
+namespace [aro](aro)
 
 ##
 
@@ -28,7 +28,7 @@ void functionName()
 
 ### `rnew<T>(args...)`
 
-The `rnew` function creates a new instance of the specified type `T` and
+The `rnew` function constructs a newly allocated instance of instance of the specified type `T` and
 returns an initialized `Ref` of the same type. Constructor parameters
 for the class of `T`, if any, may be passed in as arguments `args...`.
 

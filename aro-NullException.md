@@ -1,15 +1,28 @@
 # class NullException
 
+namespace [`aro`](aro)
+
 _aro::Object_ **&lt;-** _aro::Exception_ **&lt;-** _aro::NullException_
 
-A NullException is thrown when an attempt is made to use a null or uninitialized reference in a case where an object instance is required.
+using RNullException = Ref&lt;NullException&gt;
 
-## Public member functions
+## <!-- horizontal separator -->
 
-### `NullException()`
+class **`NullException`**  
+&nbsp;&nbsp;&nbsp;&nbsp;extends **[`Exception`](aro-Exception)**
 
-creates a new NullException with a default message
+A `NullException` is thrown when an attempt is made to use a null
+or uninitialized reference in a case where an object instance is
+required.
 
-### `NullException(RString msg)`
+## Public Constructors
 
-creates a new NullException with a specified message
+### **NullException()**
+
+constructs a newly allocated instance of `NullException` with a
+default message
+
+### **NullException([RString](aro-String) msg)**
+
+constructs a newly allocated instance of `NullException` with a
+specified message

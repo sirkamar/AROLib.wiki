@@ -1,15 +1,28 @@
 # class StateException
 
+namespace [`aro`](aro)
+
 _aro::Object_ **&lt;-** _aro::Exception_ **&lt;-** _aro::StateException_
 
-A StateException signals that a function has been invoked at an illegal or inappropriate time, e.g. invoking the remove function on an empty list.
+using RStateException = Ref&lt;StateException&gt;
 
-## Public member functions
+## <!-- horizontal separator -->
 
-### `StateException()`
+class **`StateException`**  
+&nbsp;&nbsp;&nbsp;&nbsp;extends **[`Exception`](aro-Exception)**
 
-creates a new StateException with a default message
+A `StateException` signals that a function has been invoked at
+an illegal or inappropriate time, e.g. invoking the _`remove`_
+function on an empty list.
 
-### `StateException(RString msg)`
+## Public Constructors
 
-creates a new StateException with a specified message
+### **StateException()**
+
+constructs a newly allocated instance of `StateException` with a
+default message
+
+### **StateException([RString](aro-String) msg)**
+
+constructs a newly allocated instance of `StateException` with a
+specified message

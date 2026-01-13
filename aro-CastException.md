@@ -1,15 +1,24 @@
 # class CastException
 
+namespace [`aro`](aro)
+
 _aro::Object_ **&lt;-** _aro::Exception_ **&lt;-** _aro::CastException_
 
-A CastException is thrown to indicate that an invalid type cast was attempted, or an unexpected class type object was passed to generic function.
+using RCastException = Ref&lt;CastException&gt;
 
-## Public member functions
+## <!-- horizontal separator -->
 
-### `CastException()`
+class **`CastException`**  
+&nbsp;&nbsp;&nbsp;&nbsp;extends **[`Exception`](aro-Exception)**
 
-creates a new CastException with a default message
+A `CastException` is thrown to indicate that an invalid type cast was attempted, or an unexpected class type object was passed to generic function.
 
-### `CastException(RString msg)`
+## Public Constructors
 
-creates a new CastException with a specified message
+### **CastException()**
+
+constructs a newly allocated instance of `CastException` with a default message
+
+### **CastException([RString](aro-String) msg)**
+
+constructs a newly allocated instance of `CastException` with a specified message

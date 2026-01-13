@@ -113,7 +113,7 @@ their direct or indirect base class, while all interfaces inherit from the inter
 directly or otherwise inherit one or more existing interfaces.
 
 An interface typically includes only “pure virtual” (i.e. abstract) functions, but (although not recommended) may
-also include static constant data members.<br/> **_Note: It is against the contract of the ARO Library to include
+also include static constant data members.   **_Note: It is against the contract of the ARO Library to include
 concrete member functions or non-static non-constant data members in interface declarations._**
 
 The default access type for all member functions and data members declared in an interface is **public**, while the
@@ -279,7 +279,7 @@ if(obj == nullref)
 ```
 
 As the throwing of a [`NullException`](aro-NullException) is typically a runtime error caused by a flaw in program
-design rather than as a normal expected possible error condition, it is only listed in the _@throws_ section of
+design rather than as a normal expected possible error condition, it is only listed in the **_@Throws_** section of
 function specifications in the repository's wiki, where it may be explicitly thrown by the function.
 
 Performance wise, it is helpful to clear references that are no longer needed by assigning them the null reference. This
@@ -315,16 +315,16 @@ Similar to that done for other classes, `Ref<Array>` and `Ref<Array2D>` have als
 `RArray2D`, respectively. The following examples demonstrate how to declare references to arrays:
 
  ```cpp
-// creates a 5-element array of integers
+// constructs a newly allocated instance of a 5-element array of integers
 RArray<vint> intArr = new Array<vint>(5); 
 
 // creates and initializes a 4-element array of characters
 RArray<vchar> charArr = {'A', 'B', 'C', 'D'};
 
-// creates a 10-element array of Object references (i.e. Refs, not actual objects)
+// constructs a newly allocated instance of a 10-element array of Object references (i.e. Refs, not actual objects)
 RArray<Object> objArr = new Array<Object>(10);
 
-// creates a 3-row by 2-column (2 dimensional) array of long integers
+// constructs a newly allocated instance of a 3-row by 2-column (2 dimensional) array of long integers
 RArray2D<vlong> lngArr = new Array2D<vlong>(3, 2);
 
 // creates and initializes a mixed-length 2-dimensional array of Strings
@@ -366,7 +366,7 @@ Operator/Operation | Description | Applies to Reference Types
 += | Concatenate and Assign | String
 [ ] | Subscript | Array
 for(:) | Collection Iteration | Array and Iterable
-for_each | Customised Collection Iteration |  Array and Iterable
+for_each | Customised Collection Iteration | Array and Iterable
 type_cast | Type Casting | All
 type_of | Type Checking | All
 sync_lock | Multi-threading Synchronization | All
@@ -660,8 +660,8 @@ classes must provide a no-argument constructor. If a class doesn’t wish for a 
 available to clients, then it may declare it as protected or private, but it must then, of necessity, declare
 `io::Streamable<T>` as a friend, where `T` is the class name.
 
-To provide object streaming version control, `Streamable` classes may provide a `getObjectVersion()` member function
-that returns a version number value as a `vlong`. If a `getObjectVersion` member function is not provided the
+To provide object streaming version control, `Streamable` classes may provide a _`getObjectVersion()`_ member function
+that returns a version number value as a `vlong`. If a _`getObjectVersion`_ member function is not provided the
 Streaming API assumes a default object version of `1L`. When deserializing (i.e. reading) an object from a stream,
 if the class’ object version is different from the one in the stream, an `IOException` is thrown indicating
 a `Streamable` object version mismatch.

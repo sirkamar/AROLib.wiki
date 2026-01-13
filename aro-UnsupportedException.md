@@ -1,15 +1,29 @@
 # class UnsupportedException
 
+namespace [`aro`](aro)
+
 _aro::Object_ **&lt;-** _aro::Exception_ **&lt;-** _aro::UnsupportedException_
 
-A UnsupportedException is thrown to indicate that the requested operation is not supported. This may occur, for example, when a class does not wish its clients to use certain functions it has inherited.
+using RUnsupportedException = Ref&lt;UnsupportedException&gt;
 
-## Public member functions
+## <!-- horizontal separator -->
 
-### `UnsupportedException()`
+class **`UnsupportedException`**  
+&nbsp;&nbsp;&nbsp;&nbsp;extends **[`Exception`](aro-Exception)**
 
-creates a new UnsupportedException with a default message
+An `UnsupportedException` is thrown to indicate that the requested
+operation is not supported. This may occur, for example, when a
+class does not wish its clients to use certain functions it has
+inherited.
 
-### `UnsupportedException(RString msg)`
+## Public Constructors
 
-creates a new UnsupportedException with a specified message
+### **UnsupportedException()**
+
+constructs a newly allocated instance of `UnsupportedException`
+with a default message
+
+### **UnsupportedException([RString](aro-String) msg)**
+
+constructs a newly allocated instance of `UnsupportedException`
+with a specified message

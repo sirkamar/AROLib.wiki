@@ -1,15 +1,28 @@
 # class ThreadException
 
+namespace [`aro`](aro)
+
 _aro::Object_ **&lt;-** _aro::Exception_ **&lt;-** _aro::ThreadException_
 
-A ThreadException is thrown to indicate that a thread has attempted to wait on an object's lock or to notify other threads waiting on an object's lock without owning the specified lock.
+using RThreadException = Ref&lt;ThreadException&gt;
 
-## Public member functions
+## <!-- horizontal separator -->
 
-### `ThreadException()`
+class **`ThreadException`**  
+&nbsp;&nbsp;&nbsp;&nbsp;extends **[`Exception`](aro-Exception)**
 
-creates a new ThreadException with a default message
+A `ThreadException` is thrown to indicate that a thread has attempted
+to wait on an object's monitor or to notify other threads waiting on
+an object's monitor without owning the specified monitor.
 
-### `ThreadException(RString msg)`
+## Public Constructors
 
-creates a new ThreadException with a specified message
+### **ThreadException()**
+
+constructs a newly allocated instance of `ThreadException` with a
+default message
+
+### **ThreadException([RString](aro-String) msg)**
+
+constructs a newly allocated instance of `ThreadException` with a
+specified message

@@ -1,19 +1,41 @@
 # class Weak&lt;T&gt;
 
+namespace [`aro`](aro)
+
 _aro::Object_ **&lt;-** _aro::Weak&lt;T&gt;_
 
-The template class Weak is provided by the ARO Core as a wrapper object that maintains a weak reference to an instance of a class. The reference is considered as “weak” because it is not monitored by the _ARM facility_. Therefore, the existence of a weak reference to an object will not prevent the automatic deletion of memory allocated to that object. This is useful especially as it relates to preventing the circular reference problem (where two or more objects each hold active references to the other and therefore prevents any of them from being finalized and deleted even where none of them is ever otherwise actively referenced again within the program).
+using RWeak&lt;T&gt; = Ref&lt;Weak&lt;T&gt;&gt;
 
-## Public member function
+## <!-- horizontal separator -->
 
-### `Weak(Ref<T> obj)`
+class **`Weak<T>`** final  
+&nbsp;&nbsp;&nbsp;&nbsp;extends **[`Object`](aro-Object)**  
+
+The class `Weak` is provided by the ARO Core as a wrapper object
+that maintains a weak reference to an instance of a class. The
+reference is considered as “weak” because it is not monitored
+by the _ARM facility_. Therefore, the existence of a weak
+reference to an object will not prevent the automatic finalization
+and deletion of memory allocated to that object. This is useful
+especially as it relates to preventing the circular reference
+problem (where two or more objects each hold active references
+to the other and therefore prevents any of them from being
+finalized and deleted even where none of them is ever otherwise
+actively referenced again within the program).
+
+## Public Constructors
+
+### **Weak([Ref](aro-CoreUtils#reft)&lt;T&gt; obj)**
 
 Constructs a weak reference to the specified object.
 
-### `RString toString()`
+## Public Member Functions
+
+### **[RString](aro-String) toString()**
 
 Returns a string representation of the weak reference.
 
-### `Ref<T> get()`
+### **[Ref](aro-CoreUtils#reft)&lt;T&gt; get()**
 
-Returns a reference to the object, if it hasn't been deleted, otherwise returns nullref.
+Returns a reference to the object, if it hasn't been deleted,
+otherwise returns `nullref`.

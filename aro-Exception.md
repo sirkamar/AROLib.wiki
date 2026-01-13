@@ -1,37 +1,59 @@
 # class Exception
 
+namespace [`aro`](aro)
+
 _aro::Object_ **&lt;-** _aro::Exception_
 
-Exceptions are messages that are thrown (i.e. generated) if an error occurs while the program is executing. (See the _@throws_ notation for member functions of classes that throw exceptions.)
+using RException = Ref&lt;Exception&gt;
 
-## Public member functions
+## <!-- horizontal separator -->
 
-### `Exception()`
+class **`Exception`**  
+&nbsp;&nbsp;&nbsp;&nbsp;extends **[`Object`](aro-Object)**
 
-creates a new Exception with a default message
+An `Exception` is a notification message that is thrown
+(i.e. generated) to indicate error conditions that occur while
+the program is executing, that a reasonable program might want
+to be able catch and handle.
 
-### `Exception(RString msg)`
+The class `Exception` is the root of the ARO Library's exception
+class heirarchy.
 
-creates a new Exception with a specified message
+See the **_@Throws_** notation in function specifications for
+class member functions that throw exceptions.
 
-### `virtual RString toString()`
+## Public Constructors
+
+### **Exception()**
+
+constructs a newly allocated instance of `Exception` with a default
+message
+
+### **Exception([RString](aro-String) msg)**
+
+constructs a newly allocated instance of `Exception` with a specified
+message
+
+## Public Member Functions
+
+### **virtual [RString](aro-String) toString()**
 
 returns a String containing the exception type and message.
 
-_@overrides_ class Object
+**_@Overrides_** [toString](aro-Object#virtual-rstring-tostring) in class [Object](aro-Object)
 
-### `virtual RString getMessage()`
+### **virtual [RString](aro-String) getMessage()**
 
 returns a String containing the exception message
 
-### `virtual RString printException()`
+### **virtual void printException()**
 
 prints the exception details to the standard err stream
 
-### `virtual RString printException(io::RPrintStream s)`
+### **virtual void printException(io::RPrintStream s)**
 
 prints the exception details via the specified PrintStream
 
-### `virtual RString printException(io::RPrintWriter w)`
+### **virtual void printException(io::RPrintWriter w)**
 
 prints the exception details via the specified PrintWriter

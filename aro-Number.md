@@ -1,27 +1,43 @@
-# class Number [abstract]
+# class Number
+
+namespace [`aro`](aro)
 
 _aro::Object_ **&lt;-** _aro::Number_
 
-The class Number is the abstract base class of the numeric wrapper classes such as Double, Float, Int, Long and Short. Derived classes must provide functions to convert the represented numeric value to the primitive types vdouble, vfloat, vint, vlong and vshort.
+using RNumber = Ref&lt;Number&gt;
 
-## Public member functions
+## <!-- horizontal separator -->
 
-### `virtual vshort shortValue()`
+class **`Number`**  
+&nbsp;&nbsp;&nbsp;&nbsp;extends **[`Object`](aro-Object)**  
 
-returns the number’s value as a short. This may involve rounding or truncation.
+The class `Number` is the abstract base class of the numeric wrapper
+classes such as `Double`, `Float`, `Int`, `Long` and `Short`. Derived
+classes must provide functions to convert the represented numeric
+value to the primitive types `vdouble`, `vfloat`, `vint`, `vlong`
+and `vshort`.
 
-### `virtual vint intValue() = 0`
+## Public Member Functions
 
-returns the number’s value as an int. This may involve rounding or truncation.
+### **virtual vshort shortValue()**
 
-### `virtual vlong longValue() = 0`
+returns the number’s value as a `vshort`. This may involve rounding
+or truncation.
 
-returns the number’s value as a long. This may involve rounding or truncation.
+### **virtual vint intValue() = 0**
 
-### `virtual vfloat floatValue() = 0`
+returns the number’s value as an `vint`. This may involve rounding
+or truncation.
 
-returns the number’s value as a float. This may involve rounding.
+### **virtual vlong longValue() = 0**
 
-### `virtual vdouble doubleValue() = 0`
+returns the number’s value as a `vlong`. This may involve rounding
+or truncation.
 
-returns the number’s value as a double. This may involve rounding.
+### **virtual vfloat floatValue() = 0**
+
+returns the number’s value as a `vfloat`. This may involve rounding.
+
+### **virtual vdouble doubleValue() = 0**
+
+returns the number’s value as a `vdouble`. This may involve rounding.

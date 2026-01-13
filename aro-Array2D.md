@@ -54,6 +54,12 @@ Creates and returns a copy of this `Array2D` object instance.
 
 **_@Overrides_** [clone](aro-Object#virtual-robject-clone) in class [Object](aro-Object)
 
+### **virtual [RString](aro-String) toString()**
+
+Returns a string representation of the `Array2D` instance and its elements.
+
+**_@Overrides_** [toString](aro-Object#virtual-rstring-tostring) in class [Object](aro-Object)
+
 ### **virtual [RArray](aro-Array)&lt;T&gt; get(vint index) final**
 
 Retrieves the sub-array at specified index. This is equivalent to

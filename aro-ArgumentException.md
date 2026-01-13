@@ -16,10 +16,10 @@ passed an invalid or unacceptable argument (i.e. parameter).
 
 ## Public Constructors
 
-### ArgumentException()
+### **ArgumentException()**
 
 constructs a newly allocated `ArgumentException` instance with a default message
 
-### ArgumentException([RString](aro-String) msg)
+### **ArgumentException([RString](aro-String) msg)**
 
 constructs a newly allocated `ArgumentException` instance with a specified message

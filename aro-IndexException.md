@@ -1,25 +1,38 @@
 # class IndexException
 
+namespace [`aro`](aro)
+
 _aro::Object_ **&lt;-** _aro::Exception_ **&lt;-** _aro::IndexException_
 
-An IndexException is an exception thrown for the purpose of indicating an
-attempt to access an invalid index (i.e. subscript) of an indexed object,
-such as an Array, a List or a String.
+using RIndexException = Ref&lt;IndexException&gt;
 
-## Public member functions
+## <!-- horizontal separator -->
 
-### `IndexException()`
+class **`IndexException`**  
+&nbsp;&nbsp;&nbsp;&nbsp;extends **[`Exception`](aro-Exception)**
 
-creates a new IndexException with a default message
+An `IndexException` is an exception thrown for the purpose of indicating
+an attempt to access an invalid index (i.e. subscript) of an indexed
+object, such as an Array, a List or a String.
 
-### `IndexException(int index)`
+## Public Constructors
 
-creates a new IndexException for a specified index
+### **IndexException()**
 
-### `IndexException(RString msg)`
+constructs a newly allocated instance of `IndexException` with a
+default message
 
-creates a new IndexException with a specified message
+### **IndexException(int index)**
 
-### `IndexException(RString msg, int index)`
+constructs a newly allocated instance of `IndexException` for a
+specified index
 
-creates a new IndexException with a specified message for a specified index
+### **IndexException([RString](aro-String) msg)**
+
+constructs a newly allocated instance of `IndexException` with a
+specified message
+
+### **IndexException([RString](aro-String) msg, int index)**
+
+constructs a newly allocated instance of `IndexException` with a
+specified message for a specified index
