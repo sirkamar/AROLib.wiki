@@ -13,7 +13,7 @@ using RObjectOutputStream = Ref&lt;ObjectOutputStream&gt;
 class **`ObjectOutputStream`**  
 &nbsp;&nbsp;&nbsp;&nbsp;extends **[`DataOutputStream`](aro-io-DataOutputStream)**  
 
-An `ObjectOutputStream` writes primitive data types and graphs of objects to an `OutputStream`.
+An `ObjectOutputStream` writes primitive data types and objects to an `OutputStream`.
 The objects can be read (reconstituted) using an `ObjectInputStream`. Persistent storage of
 objects can be accomplished by using a file for the stream. If the stream is a network socket
 stream, the objects can be reconstituted on another host or in another process.
@@ -31,7 +31,7 @@ the same order as they were written.
 Primitive data types can also be written to the stream using the appropriate `write`**`X`** functions,
 where **`X`** is the type name.
 
-Implementing the `Streamable` interface allows object serialization to save and restore the entire
+Implementing the `Streamable` interface allows the Streaming API to save and restore the entire
 state of the object. Streamable classes must implement the following functions:
 
     virtual void writeObject(aro::io:RObjectOutputStream out);
@@ -41,8 +41,8 @@ The functions should typically be of access type `protected`.
 
 The `writeObject` function is responsible for writing the state of the object for its particular class
 so that the corresponding `readObject` function can restore it. State is saved by writing the individual
-data members to the `ObjectOutputStream` using the `writeObject` function or by using the appropriate functions
-for primitive data types.
+data members to the `ObjectOutputStream` using the `writeObject` function or by using the appropriate
+functions for primitive data types.
 
 ## Public Constructors
 
@@ -54,12 +54,12 @@ Constructs a `ObjectOutputStream` that uses the specified underlying `OutputStre
 
 ## **virtual void writeObject([RObject](aro-core-Object) obj)**
 
-Write the specified object to the ObjectOutputStream. The class of the object, a generated unique ID
-value for the class, and calls the writeObject function of the class of the object to ensure the data members
-of the class and all of its supertypes are written.
+Write the specified object to the `ObjectOutputStream`. The class of the object, a generated unique ID
+value for the class, and calls the `writeObject` function of the class of the object to ensure the
+data members of the class and all of its supertypes are written.
 
-Exceptions are thrown for problems with the OutputStream and for classes that should not be serialized.
-All exceptions are fatal to the OutputStream, which is left in an indeterminate state, and it is up to the
-caller to ignore or recover the stream state.
+Exceptions are thrown for problems with the `OutputStream` and for classes that are not streamable.
+All exceptions are fatal to the `OutputStream`, which is left in an indeterminate state, and it is
+up to the caller to ignore or recover the stream state.
 
 **_@Throws_** [IOException](aro-io-IOException): if an I/O error occurs.

@@ -13,28 +13,28 @@ using RObjectInputStream = Ref&lt;ObjectInputStream&gt;
 class **`ObjectInputStream`**  
 &nbsp;&nbsp;&nbsp;&nbsp;extends **[`DataInputStream`](aro-io-DataInputStream)**  
 
-An `ObjectInputStream` deserializes primitive data and objects previously written using an `ObjectOutputStream`.
+An `ObjectInputStream` reads primitive data and objects previously written using an `ObjectOutputStream`.
 
-`ObjectOutputStream` and `ObjectInputStream` can provide an application with persistent storage for graphs of
-objects when used with a `FileOutputStream` and `FileInputStream` respectively. `ObjectInputStream` is used to
-recover those objects previously serialized. Other uses include passing objects between hosts using a socket
+`ObjectOutputStream` and `ObjectInputStream` can provide an application with persistent storage of objects
+when used with a `FileOutputStream` and `FileInputStream` respectively. `ObjectInputStream` is used to
+recover those objects previously written. Other uses include passing objects between hosts using a socket
 stream or for marshaling and unmarshaling arguments and parameters in a remote communication system.
 
-`ObjectInputStream` ensures that the types of all objects in the graph created from the stream match the
-classes present within the application. Classes are loaded as required using the standard mechanisms.
+`ObjectInputStream` ensures that the types of all objects created from the stream match the classes
+present within the application. Classes are loaded as required using the standard mechanisms.
 
-Only objects that support the `aro::io::Streamable` interface can be read from streams.
+Only objects that implement the `aro::io::Streamable` interface can be read from streams.
 
 The function `readObject` is used to read an object from the stream. The ARO Library's type casting should be
 used to get the desired type. In ARO Library based applications, strings and arrays are objects and are
-treated as objects during serialization. When read they need to be cast to the expected type.
+treated as objects during streaming. When read they need to be cast to the expected type.
 
 Primitive data types can be read from the stream using the appropriate `read`**`X`** function, where **`X`** is the type name.
 
 Reading an object is analogous to running the constructors of a new object. Memory is allocated for the object,
-no-arg constructors are invoked, and then the `readObject` function for the class of the object in the stream is invoked.
+no-arg constructors are invoked, and then the `readObject` function for the class of the object is invoked.
 
-Implementing the `Streamable` interface allows object serialization to save and restore the entire state of the object.
+Implementing the `Streamable` interface allows the Streaming API to save and restore the entire state of the object.
 Streamable classes must implement the following functions:
 
     virtual void writeObject(aro::io:RObjectOutputStream out);
@@ -56,17 +56,16 @@ Constructs a `ObjectInputStream` that uses the specified underlying `InputStream
 
 ## **virtual [RObject](aro-core-Object) readObject()**
 
-Read an object from the ObjectInputStream. The class of the object, the signature of the class, and the values of
-the non-transient and non-static data members of the class and all of its supertypes are read. Default deserializing for
-a class can be overridden using the writeObject and readObject functions. Objects referenced by this object are read
-transitively so that a complete equivalent graph of objects is reconstructed by readObject.
+Read an object from the `ObjectInputStream`. The class of the object and the unique ID of the class are read, and then
+the readObject member function of the class is invoked to read data members of the class and all of its base classes.
+Objects referenced by this object should be read transitively so that a complete equivalent graph of objects is
+reconstructed by `readObject`.
 
-The root object is completely restored when all of its data members and the objects it references are completely restored.
-At this point the object validation callbacks are executed in order based on their registered priorities. The callbacks
-are registered by objects (in the readObject special functions) as they are individually restored.
+The root object is considered as completely restored when all of its data members and the objects it references are
+completely restored.
 
-Exceptions are thrown for problems with the InputStream and for classes that should not be deserialized. All exceptions
-are fatal to the InputStream and leave it in an indeterminate state; it is up to the caller to ignore or recover the
-stream state.
+Exceptions are thrown for problems with the `InputStream` and for classes that should not be read from the stream.
+All exceptions are fatal to the `InputStream` and leave it in an indeterminate state; it is up to the caller to
+ignore or recover the stream state.
 
 **_@Throws_** [IOException](aro-io-IOException): if an I/O error occurs.

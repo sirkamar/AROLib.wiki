@@ -22,7 +22,7 @@ public, protected, and (if accessible via friendship or member functions)
 private data members.
 
 All classes implementing this interface **MUST** provide a no-argument constructor
-so as to enable the Streamable API to re-create an object instance of the class
+so as to enable the Streaming API to re-create an object instance of the class
 when reading from a stream. The constructor may be set as private access,
 however, in such a case, interface `Streamable<T>` must be a **friend**.
 
@@ -45,7 +45,7 @@ particular class, to the stream so that the corresponding
 
 ### **virtual vlong getStreamVersionID()**
 
-The Streamable API associates with each streamable class a version number,
+The Streaming API associates with each streamable class a version number,
 called it's _streamVersionID_, which is checked when reading from a stream
 to verify that the sender and receiver of a streamed object have classes
 for that object that are compatible. If the receiver has a class for the
@@ -55,4 +55,4 @@ sender's class, then the attempt to read from the stream will result in an
 override and implement the `getStreamVersionID` function to explicitly specify
 its own _streamVersionID_ value. If a streamable class does not override the
 `getStreamversionID` function to explicitly specifiy a _streamVersionID_, then
-the streamable API will use a default _streamVersionID_ value for that class.
+the Streaming API will use a default _streamVersionID_ value for that class.

@@ -9,7 +9,7 @@ connections.
 
 Name | Description
 --- | ---
-[Streamable&lt;T&gt;](aro-io-Streamable) | Interface used to register a class with the Streamable API to enable its instances to be read from an `ObjectInputStream` and written to and `ObjectOutputStream`.
+[Streamable&lt;T&gt;](aro-io-Streamable) | Interface used to register a class with the Streaming API to enable its instances to be read from an `ObjectInputStream` and written to and `ObjectOutputStream`.
 
 ## Class Summary
 

@@ -659,10 +659,10 @@ streamable.
 ```
 
 All classes that implement the `Streamable` interface are required to define the `writeObject` and `readObject`
-member functions. It is recommended that these be made **protected** or **private**. Additionally, all `Streamable`
-classes must provide a no-argument constructor. If a class doesn’t wish for a no-argument constructor to be made
-available to clients, then it may declare it as protected or private, but it must then, of necessity, declare
-`io::Streamable<T>` as a friend, where `T` is the class name.
+member functions which should of access type **protected**. Additionally, all `Streamable` classes must provide
+a no-argument constructor. If a class doesn’t wish for a no-argument constructor to be made available to clients,
+then it may declare it as protected or private, but it must then, of necessity, declare `aro::io::Streamable<T>`
+as a **friend**, where `T` is the class' name.
 
 To provide object streaming version control, `Streamable` classes may provide a _`getStreamVersionID()`_ member
 function that returns a _streamVersionID_ value as a `vlong`. If a _`getStreamVersionID`_ member function is not provided
