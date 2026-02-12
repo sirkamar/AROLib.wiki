@@ -24,18 +24,19 @@
 - [Exception Handling](#exception-handling)
 - [Data and Object Streaming](#data-and-object-streaming)
 - [Multithreading Synchronization](#multithreading-synchronization)
+- [License](#license)
 
 ## Introduction
 
 The Advanced References and Objects (ARO) Library for C++ is collection of
 classes and supporting utilities that form a class hierarchy having the class
-[`aro::Object`](aro-Object) as its root (i.e. the base class). The class
-[`aro::Object`](aro-Object) defines and implements behaviours (i.e. member
+[`aro::Object`](aro-core-Object) as its root (i.e. the base class). The class
+[`aro::Object`](aro-core-Object) defines and implements behaviours (i.e. member
 functions) that are common to all objects. All classes in the ARO Library
-are derived either from the class [`aro::Object`](aro-Object) or from other
-[`aro::Object`](aro-Object)-derived classes. Users of the ARO Library are
+are derived either from the class [`aro::Object`](aro-core-Object) or from other
+[`aro::Object`](aro-core-Object)-derived classes. Users of the ARO Library are
 similarly required to have their classes derived (i.e. inherit) from class
-[`aro::Object`](aro-Object) or one of its derived classes in order to
+[`aro::Object`](aro-core-Object) or one of its derived classes in order to
 effectively use the library.
 
 ## Naming Convention
@@ -72,8 +73,8 @@ belonging to the `aro::util` namespace.
 
 When a class is being used by other classes and functions that are not members
 of the same namespace, the class name must be preceded by its namespace specifier
-(e.g. [`aro::Object`](aro-Object)), or the C++ **_using_** directive must be
-employed. For simplicity, this document will hereinafter assume that the
+(e.g. [`aro::Object`](aro-core-Object)), or the C++ **_using_** directive must be
+employed. For simplicity, all pages in this wiki will hereinafter assume that the
 **_using namespace aro_** directive is applied to all code snippets and examples.
 
 The wiki for the repository provides a detailed description of each of the
@@ -108,8 +109,8 @@ development process and are both integral to the library’s design.
 
 A class (also called an “object class”) is an implementation of the properties and behaviours (i.e. data members and
 member functions) of a certain type of object. An interface, however, is a general specification of behaviours that
-a set of object classes must implement. All object classes in the ARO Library have class [`Object`](aro-Object) as
-their direct or indirect base class, while all interfaces inherit from the interface [`Interface`](aro-Interface)
+a set of object classes must implement. All object classes in the ARO Library have class [`Object`](aro-core-Object) as
+their direct or indirect base class, while all interfaces inherit from the interface [`Interface`](aro-core-Interface)
 directly or otherwise inherit one or more existing interfaces.
 
 An interface typically includes only “pure virtual” (i.e. abstract) functions, but (although not recommended) may
@@ -137,7 +138,7 @@ class but **_may_** inherit (i.e. implement) as many interfaces as is necessary 
 11.
 ```
 
-An interface **_must_** be applied to [`Object`](aro-Object)-derived classes. A class that is implementing an interface
+An interface **_must_** be applied to [`Object`](aro-core-Object)-derived classes. A class that is implementing an interface
 should use the syntax illustrated below.
 
 ```cpp
@@ -177,7 +178,7 @@ class CustomClass extends public Object implements public MyInterface
 ```
 
 It should be noted that all interfaces implicitly include virtual access to the public member functions from class
-[`Object`](aro-Object). As such, those member functions can be invoked directly from references to interface types.
+[`Object`](aro-core-Object). As such, those member functions can be invoked directly from references to interface types.
 
 ## Automatic Reference Management
 
@@ -198,7 +199,7 @@ Ref<Object> obj = new Object();
 The above statement is read: “reference to an Object, obj, is assigned a new instance of class Object”. The template
 `Ref` represents a reference (i.e. a smart pointer) and allows access to the referenced object by dereferencing it
 using the C++ arrow operator, i.e. `->`. For the purpose of clarity, unless otherwise specified, all instances of
-the term “reference” or “references” within this document shall hereinafter be interpreted to mean an instance or
+the term “reference” or “references” within this wiki shall hereinafter be interpreted to mean an instance or
 instances, respectively, of the template `Ref`.
 
 ```cpp
@@ -206,8 +207,8 @@ Ref<String> str = obj->toString();
 ```
 
 To prevent accidental incorrect usage of the raw pointer returned by the `new` operator, the ARO Library provides
-a wrapper template `rnew` to safely instantiate and return a reference to an instance of a given class. Any
-constructor parameters, if required, should be specified within the parentheses as usual.
+a wrapper template `rnew` to safely instantiate and return a reference to an instance of a given class. Constructor
+parameters, if any, should be specified within the parentheses as usual.
 
 ```cpp
 // never do this, as it will cause a memory leak
@@ -251,7 +252,7 @@ RCustomClass rcc = new CustomClass();
 ```
 
 The reference types for all object classes and interfaces defined within the library have been similarly redefined
-to conform to this convention, e.g. class [`Object`](aro-Object) references are declared as follows:
+to conform to this convention, e.g. class [`Object`](aro-core-Object) references are declared as follows:
 
 ```cpp
 RObject obj = new Object();
@@ -299,12 +300,12 @@ System::out->println(thisref->toString());
 
 ## Array References
 
-The ARO Library has defined the [`Object`](aro-Object)-derived template class [`Array`](aro-Array), which represents
-a single dimension array. An [`Array`](aro-Array) class instance may be of any value type (e.g. `vint`, `vfloat`, etc.)
-or reference type (e.g. [`Object`](aro-Object), [`String`](aro-String), etc.), or even an array of array references.
-The ARO Library has, however, also defined the template class [`Array2D`](aro-Array2D) to embody 2 Dimensional arrays
-(i.e. array of arrays). Note that, as is the case for value types, the type parameter for [`Array`](aro-Array) and
-[`Array2D`](aro-Array2D) instances should be the class or interface name, not the reference type name.
+The ARO Library has defined the [`Object`](aro-core-Object)-derived template class [`Array`](aro-core-Array), which represents
+a single dimension array. An [`Array`](aro-core-Array) class instance may be of any value type (e.g. `vint`, `vfloat`, etc.)
+or reference type (e.g. [`Object`](aro-core-Object), [`String`](aro-core-String), etc.), or even an array of array references.
+The ARO Library has, however, also defined the template class [`Array2D`](aro-core-Array2D) to embody 2 Dimensional arrays
+(i.e. array of arrays). Note that, as is the case for value types, the type parameter for [`Array`](aro-core-Array) and
+[`Array2D`](aro-core-Array2D) instances should be the class or interface name, not the reference type name.
 For example:
 
 ```cpp
@@ -334,10 +335,10 @@ RArray2D<String> strArr = { {"1", "2", "3", "4"}, {"6", "7"}, {"8", "9", "10"} }
 ## String References
 
 For simplicity, the ARO Library has been customized to seamlessly interact with C++ native string literals by treating
-them, as much as is possible, as instances of class [`String`](aro-String). As a result, a native string literal can be
-used in any situation where a reference to a [`String`](aro-String) object is required, such as being used as a function
+them, as much as is possible, as instances of class [`String`](aro-core-String). As a result, a native string literal can be
+used in any situation where a reference to a [`String`](aro-core-String) object is required, such as being used as a function
 parameter. String literals, however, cannot be directly dereferenced and must first be assigned to a regular string
-reference variable in order to access any class [`String`](aro-String) member functions.
+reference variable in order to access any class [`String`](aro-core-String) member functions.
 
 ```cpp
 // initialize explicitly via call to constructor
@@ -347,7 +348,7 @@ RString str = new String("a string text");
 RString str2 = "another string";
 ```
 
-It should be noted that, performance wise, it is more efficient to initialize [`String`](aro-String) references via
+It should be noted that, performance wise, it is more efficient to initialize [`String`](aro-core-String) references via
 direct assignment than via an explicit call to the constructor.
 
 ## Operators and References
@@ -375,16 +376,16 @@ Note:
 The equality and inequality operators do not actually compare the objects being pointed to by the references but
 rather the system memory address (i.e. pointer value) of the objects being referenced. As such the operators are
 used to determine whether or not two references are pointing to the same exact object. This is also the default
-implementation of the [`Object::equals(RObject)`](aro-Object#virtual-bool-equalsrobject-obj) member function.
-Derived classes may, however, override the `equals` member function to provide a value-based equality comparison.
+implementation of the [`Object::equals(RObject)`](aro-core-Object#virtual-bool-equalsrobject-obj) member function.
+Derived classes should, typically, override the `equals` member function to provide a value-based equality comparison.
 
 ## Collection Iteration
 
 For ease of use, the ARO Library has included support for the “range-based for” iteration operation to allow for
-simplified traversal over the elements of an [`Array`](aro-Array) instance, or an iterable collection (i.e. any
+simplified traversal over the elements of an [`Array`](aro-core-Array) instance, or an iterable collection (i.e. any
 class that implements the [`Iterable`](aro-Iterable) interface), such as `ArrayList`, `LinkedList`, `Vector` or
 several other collection implementations within the ARO Utilities namespace. Please note: the “range-based for”
-iteration provides a _read-only_ view of an [`Array`](aro-Array) or an iterable collection.
+iteration provides a _read-only_ view of an [`Array`](aro-core-Array) or an iterable collection.
 
 ```cpp
 RArray<vint> intArr = {1, 2, 3, 4, 5};
@@ -562,14 +563,17 @@ The `ex_end` keyword marks the end of the exception handling block and must alwa
 The ARO Library provides support for data and object streaming via its Streaming API available in the
 Input/Output namespace (i.e. `aro::io`). The library provides built-in support for streaming of the primitive
 types `vint`, `vbool`, `vchar`, `vlong`, `vshort`, `vfloat` and `vdouble`. It also offers streaming capabilities
-for class objects via the `Streamable` template interface. By implementing the `Streamable` interface a class enables
-its instances to be written to an `ObjectOutputStream` and read from an `ObjectInputStream`. The ARO Core classes
-[`Array`](aro-Array), [`Array2D`](aro-Array2D), [`String`](aro-String), and the wrapper classes [`Int`](aro-Int),
-[`Bool`](aro-Bool), [`Char`](aro-Char), [`Long`](aro-Long), [`Float`](aro-Float), [`Short`](aro-Short) and
-[`Double`](aro-Double) all implement the `Streamable` interface.
+for class objects via the [`Streamable<T>`](aro-io-Streamable) template interface. By implementing the
+[`Streamable<T>`](aro-io-Streamable) interface a class enables its instances to be written to an
+[`ObjectOutputStream`](aro-io-ObjectOutputStream) and read from an [`ObjectInputStream`](aro-io-ObjectInputStream).
+The ARO Core classes [`Array`](aro-core-Array), [`Array2D`](aro-core-Array2D), [`String`](aro-core-String), and the
+wrapper classes [`Int`](aro-core-Int), [`Bool`](aro-core-Bool), [`Char`](aro-core-Char), [`Long`](aro-core-Long),
+[`Float`](aro-core-Float), [`Short`](aro-core-Short) and [`Double`](aro-core-Double) all implement the
+[`Streamable<T>`](aro-io-Streamable) interface.
 
-Note: An attempt to transmit an object instance for a class that does not implement the `Streamable` interface
-will result in an `IOException` being thrown indicating that the object is not a valid `Streamable` instance.
+Note: An attempt to transmit an object instance for a class that does not implement the [`Streamable<T>`](aro-io-Streamable)
+interface will result in an [`IOException`](aro-io-IOException) being thrown indicating that the class of object is not
+streamable.
 
 ```cpp
 1. #include <aro/core.hpp>
@@ -596,14 +600,14 @@ will result in an `IOException` being thrown indicating that the object is not a
 22.       }
 23. 
 24.    protected:
-25.       virtual void writeObject(io::RObjectOutputStream os)
+25.       virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) os)
 26.       {
 27.          os->writeInt(idNo);
 28.          os->writeObject(name);
 29.          os->writeFloat(balance);
 30.       }
 31. 
-32.       virtual void readObject(io::RObjectInputStream is)
+32.       virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) is)
 33.       {
 34.          idNo = is->readInt();
 35.          name = type_cast<String>(is->readObject());
@@ -660,11 +664,11 @@ classes must provide a no-argument constructor. If a class doesn’t wish for a 
 available to clients, then it may declare it as protected or private, but it must then, of necessity, declare
 `io::Streamable<T>` as a friend, where `T` is the class name.
 
-To provide object streaming version control, `Streamable` classes may provide a _`getObjectVersion()`_ member function
-that returns a version number value as a `vlong`. If a _`getObjectVersion`_ member function is not provided the
-Streaming API assumes a default object version of `1L`. When deserializing (i.e. reading) an object from a stream,
-if the class’ object version is different from the one in the stream, an `IOException` is thrown indicating
-a `Streamable` object version mismatch.
+To provide object streaming version control, `Streamable` classes may provide a _`getStreamVersionID()`_ member
+function that returns a _streamVersionID_ value as a `vlong`. If a _`getStreamVersionID`_ member function is not provided
+the Streaming API will use a default streamVersionID value. When deserializing (i.e. reading) an object from a stream,
+if the class’ _streamVersionID_ value is different from the one in the stream, an `IOException` is thrown indicating
+a `Streamable` class stream version mismatch.
 
 The `Streamable` interface is a template (i.e. generic) and, when implemented by a class, it operates as a tag that
 registers that class type with the Streaming API. As such a class that implements the interface does not automatically
@@ -696,14 +700,14 @@ data from a stream is a logic error and will most likely lead to data corruption
 19.      }
 20.    
 21.   protected:
-22.      virtual void writeObject(io::RObjectOutputStream os)
+22.      virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) os)
 23.      {
 24.         StreamObject::writeObject(os); // call to base class
 25.         os->writeObject(systemType);
 26.         os->writeLong(installedVersion);
 27.      }
 28. 
-29.      virtual void readObject(io::RObjectInputStream is)
+29.      virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) is)
 30.      {
 31.         StreamObject::readObject(is); // call to base class
 32.         systemType = type_cast<String>(is->readObject());
@@ -800,3 +804,27 @@ Without the `sync_lock`, the value of the final count cannot be guaranteed.
 The `sync_lock` operator may be used with any non-null reference of any type. It is
 recommended that the operator be used whenever shared objects are being accessed or
 modified by multiple concurrent threads.
+
+## License
+
+Licensed as Open Source under the [MIT License](https://opensource.org/license/mit).
+
+Copyright (c) 2007-2026, Sirrom Technologies Limited. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

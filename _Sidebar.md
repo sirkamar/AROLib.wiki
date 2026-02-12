@@ -68,44 +68,45 @@
 
 </details>
 
-### 2a. [Core Utilities](aro-CoreUtils)
+### 2a. [Core Utilities](aro-core-CoreUtils)
 
 <details>
 <summary>Click to Expand</summary>
 
-- [for_each](aro-CoreUtils#for_eachcollection-function)
-- [main_function](aro-CoreUtils#main_function)
-- [nullref](aro-CoreUtils#nullref)
-- [Ref&lt;T&gt;](aro-CoreUtils#reft)
-- [rnew&lt;T&gt;](aro-CoreUtils#rnewtargs)
-- [sync_lock](aro-CoreUtils#sync_lock)
-- [thisref](aro-CoreUtils#thisref)
-- [type_cast&lt;T&gt;](aro-CoreUtils#type_casttitem)
-- [type_of&lt;T&gt;](aro-CoreUtils#type_oftitem)
+- [for_each](aro-core-CoreUtils#for_eachcollection-function)
+- [main_function](aro-core-CoreUtils#main_function)
+- [nullref](aro-core-CoreUtils#nullref)
+- [Ref&lt;T&gt;](aro-core-CoreUtils#reft)
+- [rnew&lt;T&gt;](aro-core-CoreUtils#rnewtargs)
+- [sync_lock](aro-core-CoreUtils#sync_lock)
+- [thisref](aro-core-CoreUtils#thisref)
+- [type_cast&lt;T&gt;](aro-core-CoreUtils#type_casttitem)
+- [type_of&lt;T&gt;](aro-core-CoreUtils#type_oftitem)
 
 </details>
 
-## 3. Input/Output (aro::io)
+## 3. [Input/Output (aro::io)](aro-io)
 
 <details>
 <summary>Click to Expand</summary>
 
-- IOException
-- Streamable
-- InputStream
-- OutputStream
-- FilterInputStream
-- FilterOutputStream
+- [IOException](aro-io-IOException)
+- [EOFException](aro-io-EOFException)
+- [Streamable](aro-io-Streamable)
+- [InputStream](aro-io-InputStream)
+- [OutputStream](aro-io-OutputStream)
+- [FilterInputStream](aro-io-FilterInputStream)
+- [FilterOutputStream](aro-io-FilterOutputStream)
 - BufferedInputStream
 - BufferedOutputStream
-- DataInputStream
-- DataOutputStream
+- [DataInputStream](aro-io-DataInputStream)
+- [DataOutputStream](aro-io-DataOutputStream)
 - ByteArrayInputStream
 - ByteArrayOutputStream
 - FileInputStream
 - FileOutputStream
-- ObjectInputStream
-- ObjectOutputStream
+- [ObjectInputStream](aro-io-ObjectInputStream)
+- [ObjectOutputStream](aro-io-ObjectOutputStream)
 - PrintStream
 - Reader
 - Writer
