@@ -264,14 +264,14 @@ Returns a string representing the data in this sequence. A new String object is 
 
 **_@Overrides_** [toString](aro-core-MutableString#rstring-tostring--0) in class [MutableString](aro-core-MutableString)
 
-### **void readObject(io:RObjectInputStream is)**
+### **virtual void readObject(io:RObjectInputStream in)**
 
 Reads the state of the string buffer from a stream
 
 **_@Throws_** [IOException](aro-io-IOException): error occurred while reading from stream.  
 **_@Overrides_** [readObject](aro-io-Streamable#virtual-void-readobjectrobjectinputstream-in--0) in interface [Streamable](aro-io-Streamable)&lt;[StringBuffer](aro-core-StringBuffer)&gt;
 
-### **void writeObject(io:RObjectOutpoutStream os)**
+### **virtual void writeObject(io:RObjectOutpoutStream out)**
 
 Writes the state of the string buffer to a stream
 

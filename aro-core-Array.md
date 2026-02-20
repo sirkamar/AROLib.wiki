@@ -105,14 +105,14 @@ copies num data elements from array src beginning at index srcPos into current a
 
 ## Protected Member Functions
 
-### **virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) s)**
+### **virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) in)**
 
 writes the array’s properties to the specified ObjectOutputStream.
 
 **_@Throws_** [IOException](aro-io-IOException): error occurred while writing to the stream.  
 **_@Overrides_** [readObject](aro-io-Streamable#virtual-void-readobjectrobjectinputstream-in--0) in interface [Streamable](aro-io-Streamable)&lt;[Array](aro-core-Array)&lt;T&gt;&gt;
 
-### **virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) s)**
+### **virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) out)**
 
 reads the array’s properties from the specified ObjectInputStream.
 

@@ -139,14 +139,14 @@ converts to and returns the uppercase form of the specified character.
 
 ## Protected member functions
 
-### **virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) s)**
+### **virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) in)**
 
 reads the Char object’s properties from the specified ObjectInputStream.
 
 **_@Throws_** [IOException](aro-io-IOException): error occurred while reading from stream.  
 **_@Overrides_** [readObject](aro-io-Streamable#virtual-void-readobjectrobjectinputstream-in--0) in interface [Streamable](aro-io-Streamable)&lt;[Char](aro-core-Char)&gt;
 
-### **virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) s)**
+### **virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) out)**
 
 writes the Char object’s properties to the specified ObjectOutputStream.
 

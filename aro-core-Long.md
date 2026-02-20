@@ -118,14 +118,14 @@ provided string.
 
 ## Protected member functions
 
-### **virtual void readObject(io::[RObject](aro-core-Object)InputStream s)**
+### **virtual void readObject(io::[RObject](aro-core-Object)InputStream in)**
 
 reads the `Long` object’s properties from the specified ObjectInputStream.
 
 **_@Throws_** [IOException](aro-io-IOException): error occurred while reading from stream.  
 **_@Overrides_** [readObject](aro-io-Streamable#virtual-void-readobjectrobjectinputstream-in--0) in interface [Streamable](aro-io-Streamable)&lt;[Long](aro-core-Long)&gt;
 
-### **virtual void writeObject(io::[RObject](aro-core-Object)OutputStream s)**
+### **virtual void writeObject(io::[RObject](aro-core-Object)OutputStream out)**
 
 writes the `Long` object’s properties to the specified ObjectOutputStream.
 

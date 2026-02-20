@@ -118,16 +118,16 @@ copies num data elements from array src beginning at index srcPos into current a
 
 ## Protected member functions
 
-### **virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) s)**
+### **virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) in)**
 
 reads the properties of the `Array2D` from the specified ObjectInputStream.
 
 **_@Throws_** [IOException](aro-io-IOException): error occurred while reading from stream.  
-**_@Overrides_** readObject in interface Streamable&lt;[Array2D](aro-core-Array2D)&lt;T&gt;&gt;
+**_@Overrides_** [readObject](aro-io-Streamable#virtual-void-readobjectrobjectinputstream-in--0) in interface [Streamable](aro-io-Streamable)&lt;[Array2D](aro-core-Array2D)&lt;T&gt;&gt;
 
-### **virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) s)**
+### **virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) out)**
 
 writes the properties of the `Array2D` to the specified ObjectOutputStream.
 
 **_@Throws_** [IOException](aro-io-IOException): error occurred while writing to the stream.  
-**_@Overrides_** writeObject in interface Streamable&lt;[Array2D](aro-core-Array2D)&lt;T&gt;&gt;
+**_@Overrides_** [writeObject](aro-io-Streamable#virtual-void-writeobjectrobjectoutputstream-out--0) in interface [Streamable](aro-io-Streamable)&lt;[Array2D](aro-core-Array2D)&lt;T&gt;&gt;

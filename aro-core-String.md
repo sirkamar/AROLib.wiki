@@ -246,48 +246,48 @@ string.
 
 ### **static [RString](aro-core-String) valueOf(vint val)**
 
-returns the string representation of the given integer
+returns the string representation of the given integer value
 
-### **static [RString](aro-core-String) valueOf(vbool b)**
+### **static [RString](aro-core-String) valueOf(vbool val)**
 
-returns the string “true” if b is true or “false” if b is false
+returns the string “true” if `val` is `true` or “false” if `val` is `false`
 
-### **static [RString](aro-core-String) valueOf(vchar ch)**
+### **static [RString](aro-core-String) valueOf(vchar val)**
 
-returns the string representation of the given character
+returns the string representation of the given character value
 
 ### **static [RString](aro-core-String) valueOf(vlong val)**
 
-returns the string representation of the given long integer
+returns the string representation of the given long integer value
 
 ### **static [RString](aro-core-String) valueOf(vfloat val)**
 
-returns the string representation of the given floating point
+returns the string representation of the given floating point value
 
 ### **static [RString](aro-core-String) valueOf(vshort val)**
 
-returns the string representation of the given short integer
+returns the string representation of the given short integer value
 
 ### **static [RString](aro-core-String) valueOf(vdouble val)**
 
-returns the string representation of the given double floating point
+returns the string representation of the given double floating point value
 
 ### **static [RString](aro-core-String) valueOf([RObject](aro-core-Object) val)**
 
-returns the string representation of the given object derived instance
+returns the string representation of the given object instance
 
 ## Protected member functions
 
-### **virtual void readObject(io::[RObject](aro-core-Object)InputStream s)**
+### **virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) in)**
 
 reads the string’s properties from the specified ObjectInputStream.
 
 **_@Throws_** io::IOException: error occurred while reading from the stream  
 **_@Overrides_** [readObject](aro-io-Streamable#virtual-void-readobjectrobjectinputstream-in--0) in interface [Streamable](aro-io-Streamable)&lt;[String](aro-core-String)&gt;
 
-### **virtual void writeObject(io::[RObject](aro-core-Object)OutputStream s)**
+### **virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) out)**
 
 writes the string’s properties to the specified ObjectOutputStream.
 
 **_@Throws_** io::IOException: error occurred while writing to the stream  
-**_@Overrides_** writeObject in interface io::StreamType&lt;[String](aro-core-String)&gt;
+**_@Overrides_** [writeObject](aro-io-Streamable#virtual-void-writeobjectrobjectoutputstream-out--0) in interface [Streamable](aro-io-Streamable)&lt;[String](aro-core-String)&gt;

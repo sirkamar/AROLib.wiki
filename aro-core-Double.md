@@ -95,14 +95,14 @@ returns a `Double` object containing the value represented by the given string.
 
 ## Protected Member Functions
 
-### **virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) s)**
+### **virtual void readObject([RObjectInputStream](aro-io-ObjectInputStream) in)**
 
 reads the `Double` object’s properties from the specified ObjectInputStream.
 
 **_@Throws_** [IOException](aro-io-IOException): error occurred while reading from stream.  
 **_@Overrides_** [readObject](aro-io-Streamable#virtual-void-readobjectrobjectinputstream-in--0) in interface [Streamable](aro-io-Streamable)&lt;[Double](aro-core-Double)&gt;
 
-### **virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) s)**
+### **virtual void writeObject([RObjectOutputStream](aro-io-ObjectOutputStream) out)**
 
 writes the `Double` object’s properties to the specified ObjectOutputStream.
 
