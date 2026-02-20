@@ -19,7 +19,7 @@ objects can be accomplished by using a file for the stream. If the stream is a n
 stream, the objects can be reconstituted on another host or in another process.
 
 Only objects that support the `aro::io::Streamable` interface can be written to streams. The class
-of each streamable object is encoded including the class name and a generated unique ID value for
+of each streamable object is encoded including the class name and its _streamVersionID_ value for
 the class, the values of the object's data members and arrays, and any other objects referenced
 from the initial objects.
 
@@ -28,8 +28,8 @@ arrays, is written with `writeObject`. Multiple objects or primitives can be wri
 The objects must be read back from the corresponding `ObjectInputstream` with the same types and in
 the same order as they were written.
 
-Primitive data types can also be written to the stream using the appropriate `write`**`X`** functions,
-where **`X`** is the type name.
+Primitive data types can also be written to the stream using the appropriate `writeX` functions,
+where `X` is the type name.
 
 Implementing the `Streamable` interface allows the Streaming API to save and restore the entire
 state of the object. Streamable classes must implement the following functions:
@@ -52,11 +52,11 @@ Constructs a `ObjectOutputStream` that uses the specified underlying `OutputStre
 
 ## Public Member Functions
 
-## **virtual void writeObject([RObject](aro-core-Object) obj)**
+### **virtual void writeObject([RObject](aro-core-Object) obj)**
 
-Write the specified object to the `ObjectOutputStream`. The class of the object, a generated unique ID
-value for the class, and calls the `writeObject` function of the class of the object to ensure the
-data members of the class and all of its supertypes are written.
+Write the specified object to the `ObjectOutputStream`. The class of the object, its _streamVersionID_
+value are first written, and the `writeObject` function of the class of the object is invoked to ensure
+the data members of the class and all of its base classes are written.
 
 Exceptions are thrown for problems with the `OutputStream` and for classes that are not streamable.
 All exceptions are fatal to the `OutputStream`, which is left in an indeterminate state, and it is

@@ -25,11 +25,11 @@ present within the application. Classes are loaded as required using the standar
 
 Only objects that implement the `aro::io::Streamable` interface can be read from streams.
 
-The function `readObject` is used to read an object from the stream. The ARO Library's type casting should be
-used to get the desired type. In ARO Library based applications, strings and arrays are objects and are
-treated as objects during streaming. When read they need to be cast to the expected type.
+The function `readObject` is used to read an object from the stream. The ARO Library's `type_cast`
+operation should be used to get the desired type. In ARO Library based applications, strings and arrays
+are objects and are treated as objects during streaming. When read they need to be cast to the expected type.
 
-Primitive data types can be read from the stream using the appropriate `read`**`X`** function, where **`X`** is the type name.
+Primitive data types can be read from the stream using the appropriate `readX` function, where `X` is the type name.
 
 Reading an object is analogous to running the constructors of a new object. Memory is allocated for the object,
 no-arg constructors are invoked, and then the `readObject` function for the class of the object is invoked.
@@ -54,11 +54,12 @@ Constructs a `ObjectInputStream` that uses the specified underlying `InputStream
 
 ## Public Member Functions
 
-## **virtual [RObject](aro-core-Object) readObject()**
+### **virtual [RObject](aro-core-Object) readObject()**
 
-Read an object from the `ObjectInputStream`. The class of the object and the unique ID of the class are read, and then
-the readObject member function of the class is invoked to read data members of the class and all of its base classes.
-Objects referenced by this object should be read transitively so that a complete equivalent graph of objects is
+Reads an object from the `ObjectInputStream`. First, the class of the object and the _streamVersionID_ are read,
+then an instance of identified class is instantiated via it's no-arg constructor, and then finally the `readObject`
+member function of the class is invoked to read data members of the class and all of its base classes. Objects
+referenced by this object should be read transitively so that a complete equivalent graph of objects is
 reconstructed by `readObject`.
 
 The root object is considered as completely restored when all of its data members and the objects it references are

@@ -54,5 +54,5 @@ sender's class, then the attempt to read from the stream will result in an
 `IOException` due to class stream version mismatch. A streamable class can
 override and implement the `getStreamVersionID` function to explicitly specify
 its own _streamVersionID_ value. If a streamable class does not override the
-`getStreamversionID` function to explicitly specifiy a _streamVersionID_, then
-the Streaming API will use a default _streamVersionID_ value for that class.
+`getStreamVersionID` function, then the Streaming API will use a default
+_streamVersionID_ value for that class.
