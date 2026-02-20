@@ -1,6 +1,6 @@
 # The ARO Core
 
-Namespace `aro` (i.e. the ARO Core) contains classes, interfaces and utilities that are fundamental to the design and operation of the ARO Library. The most important members are class `Object` and interface `Interface` which are the roots of the object and interface hierarchies, respectively.
+The namespace `aro` (i.e. ARO Core) contains classes, interfaces and utilities that are fundamental to the design and operation of the ARO Library. The most important members are class `Object` and interface `Interface` which are the roots of the object and interface hierarchies, respectively.
 
 ## Interface Summary
 
